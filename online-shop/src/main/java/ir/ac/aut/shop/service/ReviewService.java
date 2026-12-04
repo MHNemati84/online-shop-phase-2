@@ -16,21 +16,21 @@ import java.util.Map;
 /**
  * سرویس نظرات و امتیازدهی؛ تنها خریداران واقعی محصول می‌توانند نظر ثبت کنند.
  */
-public class ReviewService {
+public class ReviewService implements ReviewReader {
 
     private static final int MAX_COMMENT_LENGTH = 500;
 
     private final UserService userService;
     private final ProductService productService;
-    private final OrderService orderService;
+    private final PurchaseHistory purchaseHistory;
     private final Map<ReviewId, Review> reviewsById = new HashMap<>();
     private long nextReviewIdValue = 1;
 
     public ReviewService(UserService userService, ProductService productService,
-                         OrderService orderService) {
+                         PurchaseHistory purchaseHistory) {
         this.userService = userService;
         this.productService = productService;
-        this.orderService = orderService;
+        this.purchaseHistory = purchaseHistory;
     }
 
     /**
@@ -74,6 +74,7 @@ public class ReviewService {
      * EFFECTS: نظرات ثبت‌شده و معتبر محصول را برمی‌گرداند؛
      * بدون نمایش اطلاعات شخصی نویسندگان.
      */
+    @Override
     public List<Review> reviewsOf(ProductId productId) {
         List<Review> productReviews = new ArrayList<>();
         for (Review review : reviewsById.values()) {
@@ -88,6 +89,7 @@ public class ReviewService {
      * EFFECTS: نام مستعارشده نویسنده نظر را برمی‌گرداند تا اطلاعات شخصی
      * کاربران دیگر نمایش داده نشود.
      */
+    @Override
     public String maskedDisplayName(UserId authorId) {
         String fullName = userService.requireUser(authorId).fullName();
         return fullName.isBlank() ? "کاربر فروشگاه" : fullName.charAt(0) + "***";
@@ -95,7 +97,7 @@ public class ReviewService {
 
     private void requirePurchasedProduct(UserId authorId, ProductId productId) {
         productService.findProduct(productId);
-        if (!orderService.hasPurchased(authorId, productId)) {
+        if (!purchaseHistory.hasPurchased(authorId, productId)) {
             throw new ReviewNotAllowedException(
                     "ثبت نظر و امتیاز تنها برای محصولات خریداری‌شده امکان‌پذیر است");
         }

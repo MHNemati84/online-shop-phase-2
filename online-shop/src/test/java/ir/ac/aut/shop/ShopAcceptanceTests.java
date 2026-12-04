@@ -194,8 +194,8 @@ public final class ShopAcceptanceTests {
         F(PaymentGateway gateway) {
             PaymentGateway configuredGateway =
                     gateway == null ? new SimulatedPaymentGateway(approve::get) : gateway;
-            orders = new OrderService(users, carts, products, auth, configuredGateway);
-            payments = orders.paymentService();
+            orders = new OrderService(users, carts, products, auth);
+            payments = new PaymentService(orders, configuredGateway);
             reviews = new ReviewService(users, products, orders);
             loginAdmin();
             category = categories.createCategory("Gadgets");

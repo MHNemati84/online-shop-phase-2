@@ -37,7 +37,7 @@ public class CheckoutMenu {
             io.printSeparator();
             io.printLine("=== ثبت سفارش و پرداخت ===");
             io.printLine("1. شروع فرایند خرید (ثبت سفارش)");
-            io.printLine("2. مشاهده سفارش‌های در انتظار پرداخت و پرداخت");
+            io.printLine("2. مشاهده سفارش‌های قابل پرداخت");
             io.printLine("0. بازگشت");
             int choice = io.readInt("گزینه موردنظر را انتخاب کنید:");
             switch (choice) {
@@ -91,7 +91,7 @@ public class CheckoutMenu {
                     .filter(Order::isPayable)
                     .toList();
             if (payableOrders.isEmpty()) {
-                io.printLine("سفارشی در انتظار پرداخت ندارید.");
+                io.printLine("سفارشی قابل پرداخت ندارید.");
                 return;
             }
             io.printLine("سفارش‌های قابل پرداخت:");

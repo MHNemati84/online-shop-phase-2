@@ -10,7 +10,7 @@
     <packaging>jar</packaging>
 
     <name>Online Shop</name>
-    <description>Phase 1 - Part 2: Domain Model and Layered Implementation of an Online Shop</description>
+    <description>Phase 2: Architecture and layered implementation of an online shop</description>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>

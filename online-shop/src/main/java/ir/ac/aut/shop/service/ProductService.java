@@ -151,13 +151,12 @@ public class ProductService {
      * تنها گزینه‌های تعریف‌شده در SortOption پذیرفته می‌شوند.
      */
     public List<Product> sortProducts(List<Product> products, SortOption sortOption) {
-        Comparator<Product> comparator = switch (sortOption) {
-            case CHEAPEST -> Comparator.comparing(Product::price);
-            case MOST_EXPENSIVE -> Comparator.comparing(Product::price).reversed();
-            case NEWEST -> Comparator.comparing(Product::createdAt).reversed();
-            case MOST_POPULAR -> Comparator.comparingInt(Product::salesCount).reversed();
-            case HIGHEST_RATED -> Comparator.comparingDouble(Product::averageRating).reversed();
-        };
+        return sortProductsBy(products, sortOption.comparator());
+    }
+
+    /** Returns a sorted list using the caller's product ordering policy. */
+    public List<Product> sortProductsBy(List<Product> products,
+                                        Comparator<? super Product> comparator) {
         return products.stream()
                 .sorted(comparator)
                 .toList();

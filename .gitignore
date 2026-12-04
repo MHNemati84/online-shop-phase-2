@@ -1,0 +1,20 @@
+# Java and Maven outputs
+target/
+*.class
+
+# Local editor settings
+.idea/
+.vscode/
+*.iml
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.xdv
+*.synctex.gz
+
+# Operating system files
+.DS_Store
+Thumbs.db

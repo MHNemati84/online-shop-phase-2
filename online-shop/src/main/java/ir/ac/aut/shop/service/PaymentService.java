@@ -22,7 +22,7 @@ public class PaymentService {
     private final Map<String, PaymentId> successfulPaymentIdsByReference = new HashMap<>();
     private long nextPaymentIdValue = 1;
 
-    PaymentService(OrderService orderService, PaymentGateway paymentGateway) {
+    public PaymentService(OrderService orderService, PaymentGateway paymentGateway) {
         this.orderService = orderService;
         this.paymentGateway = paymentGateway;
     }
@@ -31,7 +31,8 @@ public class PaymentService {
      * REQUIRES: سفارش موجود و هنوز قابل پرداخت باشد؛ کاربر نمی‌تواند مبلغ پرداخت را تغییر دهد.
      * MODIFIES: سفارش، موجودی محصولات، سبد خرید کاربر و سابقه پرداخت.
      * EFFECTS: درخواست پرداخت به درگاه ارسال می‌شود؛ تنها در صورت تأیید درگاه و
-     * برابری مبلغ پرداخت‌شده با مبلغ سفارش، وضعیت سفارش «پرداخت‌شده» می‌شود.
+     * برابری مبلغ پرداخت‌شده با مبلغ سفارش و یکتایی و غیرخالی بودن مرجع درگاه،
+     * وضعیت سفارش «پرداخت‌شده» می‌شود.
      * پرداخت ناموفق سفارش را پرداخت‌شده نمی‌کند و امکان پرداخت مجدد باقی می‌ماند.
      */
     public Payment payOrder(OrderId orderId) {
@@ -72,7 +73,7 @@ public class PaymentService {
 
     /**
      * EFFECTS: تنها وقتی true است که درگاه پرداخت را تأیید کرده باشد و
-     * مبلغ پرداخت‌شده دقیقاً با مبلغ سفارش برابر باشد.
+     * مبلغ پرداخت‌شده دقیقاً با مبلغ سفارش برابر باشد و مرجع جدید و غیرخالی باشد.
      */
     private boolean isConfirmedPayment(PaymentOutcome outcome, Order order) {
         return outcome.isSuccessful()

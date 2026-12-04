@@ -29,29 +29,21 @@ import java.util.Map;
 /**
  * سرویس ثبت و مدیریت سفارش‌ها؛ ذخیره‌سازی درون‌حافظه‌ای.
  */
-public class OrderService {
+public class OrderService implements PurchaseHistory {
 
     private final UserService userService;
     private final CartService cartService;
     private final ProductService productService;
     private final AuthService authService;
-    private final PaymentService paymentService;
     private final Map<OrderId, Order> ordersById = new HashMap<>();
     private long nextOrderIdValue = 1;
 
     public OrderService(UserService userService, CartService cartService,
-                        ProductService productService, AuthService authService,
-                        PaymentGateway paymentGateway) {
+                        ProductService productService, AuthService authService) {
         this.userService = userService;
         this.cartService = cartService;
         this.productService = productService;
         this.authService = authService;
-        this.paymentService = new PaymentService(this, paymentGateway);
-    }
-
-    /** Returns the payment service bound to this order registry and its configured gateway. */
-    public PaymentService paymentService() {
-        return paymentService;
     }
 
     /**
@@ -133,7 +125,8 @@ public class OrderService {
     /**
      * EFFECTS: بررسی می‌کند کاربر محصول داده‌شده را در سفارشی پرداخت‌شده خریداری کرده باشد.
      */
-    boolean hasPurchased(UserId customerId, ProductId productId) {
+    @Override
+    public boolean hasPurchased(UserId customerId, ProductId productId) {
         return ordersOf(customerId).stream()
                 .filter(order -> order.status() == OrderStatus.PAID)
                 .anyMatch(order -> order.containsProduct(productId));

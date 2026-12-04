@@ -10,7 +10,7 @@ import ir.ac.aut.shop.model.Rating;
 import ir.ac.aut.shop.model.SortOption;
 import ir.ac.aut.shop.service.CategoryService;
 import ir.ac.aut.shop.service.ProductService;
-import ir.ac.aut.shop.service.ReviewService;
+import ir.ac.aut.shop.service.ReviewReader;
 import ir.ac.aut.shop.service.exception.ShopException;
 
 import java.util.List;
@@ -23,14 +23,14 @@ public class CatalogMenu {
     private final ConsoleIo io;
     private final CategoryService categoryService;
     private final ProductService productService;
-    private final ReviewService reviewService;
+    private final ReviewReader reviewReader;
 
     public CatalogMenu(ConsoleIo io, CategoryService categoryService,
-                       ProductService productService, ReviewService reviewService) {
+                       ProductService productService, ReviewReader reviewReader) {
         this.io = io;
         this.categoryService = categoryService;
         this.productService = productService;
-        this.reviewService = reviewService;
+        this.reviewReader = reviewReader;
     }
 
     public void show() {
@@ -188,14 +188,14 @@ public class CatalogMenu {
     }
 
     private void printProductReviews(ProductId productId) {
-        var reviews = reviewService.reviewsOf(productId);
+        var reviews = reviewReader.reviewsOf(productId);
         if (reviews.isEmpty()) {
             io.printLine("نظرات کاربران: هنوز نظری ثبت نشده است.");
             return;
         }
         io.printLine("نظرات کاربران:");
         for (var review : reviews) {
-            io.printLine("- " + reviewService.maskedDisplayName(review.authorId())
+            io.printLine("- " + reviewReader.maskedDisplayName(review.authorId())
                     + (review.rating() == null ? " (بدون امتیاز): "
                             : " (امتیاز " + review.rating().stars() + " از ۵): ")
                     + review.commentText());

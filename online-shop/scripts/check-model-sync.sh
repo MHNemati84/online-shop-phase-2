@@ -11,7 +11,7 @@ javac -encoding UTF-8 --release 21 -d "$BUILD_DIR" tools/ClassDocDumper.java
 java -cp "$BUILD_DIR" ClassDocDumper "$BUILD_DIR" "$GENERATED"
 EXPECTED="target/model-class-tables-expected.tex"
 NORMALIZED="target/model-class-tables-normalized.tex"
-tr -d '\r' < "$ROOT/../report/class-tables.tex" > "$EXPECTED"
+tr -d '\r' < "$ROOT/../docs/class-inventory.tex" > "$EXPECTED"
 tr -d '\r' < "$GENERATED" > "$NORMALIZED"
 if diff -q "$EXPECTED" "$NORMALIZED" > /dev/null; then
     echo "MODEL/CODE SYNC: PASS (all reflected fields and method signatures match)"
