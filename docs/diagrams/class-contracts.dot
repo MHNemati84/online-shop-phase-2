@@ -1,0 +1,20 @@
+digraph UML {
+ graph [rankdir=TB, bgcolor="transparent", nodesep=.35, ranksep=.6];
+ node [shape=record, style=filled, fillcolor="#EDF4FA", color="#3B5973", fontname="DejaVu Sans", fontsize=10, margin=".10,.08"];
+ edge [fontname="DejaVu Sans", fontsize=9, color="#425C70"];
+ CatalogMenu [label="{CatalogMenu|- reviewReader: ReviewReader\l}"];
+ ReviewReader [label="{«interface»\nReviewReader|+ reviewsOf(productId: ProductId): List\<Review\>\l+ maskedDisplayName(authorId: UserId): String\l}"];
+ ReviewService [label="{ReviewService|- purchaseHistory: PurchaseHistory\l}"];
+ PurchaseHistory [label="{«interface»\nPurchaseHistory|+ hasPurchased(customerId: UserId,\l   productId: ProductId): boolean\l}"];
+ OrderService [label="{OrderService|- ordersById: Map\<OrderId, Order\>\l|+ placeOrder(customerId: UserId,\l   shippingAddressId: AddressId): Order\l~ orderForCurrentUser(orderId: OrderId): Order\l~ ensureOrderIsFulfillable(orderId: OrderId): void\l~ markOrderPaid(orderId: OrderId): void\l~ markOrderPaymentFailed(orderId: OrderId): void\l}"];
+ PaymentService [label="{PaymentService|- orderService: OrderService\l- paymentGateway: PaymentGateway\l|+ payOrder(orderId: OrderId): Payment\l}"];
+ PaymentGateway [label="{«interface»\nPaymentGateway|+ requestPayment(orderId: OrderId,\l   amount: Money): PaymentOutcome\l}"];
+ SimulatedPaymentGateway [label="{SimulatedPaymentGateway}"];
+ CatalogMenu -> ReviewReader [label=" uses", arrowhead=vee];
+ ReviewService -> ReviewReader [style=dashed, arrowhead=empty];
+ ReviewService -> PurchaseHistory [label=" uses", arrowhead=vee];
+ OrderService -> PurchaseHistory [style=dashed, arrowhead=empty];
+ PaymentService -> OrderService [arrowhead=vee, label=" orderService"];
+ PaymentService -> PaymentGateway [arrowhead=vee, label=" uses"];
+ SimulatedPaymentGateway -> PaymentGateway [style=dashed, arrowhead=empty];
+}

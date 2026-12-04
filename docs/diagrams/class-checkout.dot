@@ -1,0 +1,21 @@
+digraph UML {
+ graph [rankdir=TB, bgcolor="transparent", nodesep=.4, ranksep=.56];
+ node [shape=record, style=filled, fillcolor="#EDF4FA", color="#3B5973", fontname="DejaVu Sans", fontsize=11, margin=".12,.08"];
+ edge [fontname="DejaVu Sans", fontsize=9, color="#425C70", labelfontcolor="#243D52", labeldistance=1.7];
+ User [label="{User|- id: UserId\l}"];
+ Cart [label="{Cart|- ownerId: UserId\l- lines: Map\<ProductId, CartLine\>\l|+ totalAmount(): Money\l}"];
+ CartLine [label="{«record»\nCartLine|product: Product\lquantity: Quantity\l}"];
+ Product [label="{Product|- id: ProductId\l}"];
+ Order [label="{Order|- id: OrderId\l- customerId: UserId\l- status: OrderStatus\l|+ withPaidStatus(): Order\l}"];
+ OrderLine [label="{«record»\nOrderLine|productId: ProductId\lunitPrice: Money\lquantity: Quantity\l}"];
+ ShippingAddress [label="{«record»\nShippingAddress|postalCode: String\lstreetAddress: String\l}"];
+ Payment [label="{Payment|- id: PaymentId\l- orderId: OrderId\l- status: PaymentStatus\l}"];
+ Cart -> User [arrowhead=vee, taillabel="0..1", headlabel="1", label=" ownerId"];
+ Order -> User [arrowhead=vee, taillabel="0..*", headlabel="1", label=" customerId"];
+ Cart -> CartLine [dir=both, arrowtail=diamond, arrowhead=none, taillabel="1", headlabel="0..*"];
+ Order -> OrderLine [dir=both, arrowtail=diamond, arrowhead=none, taillabel="1", headlabel="1..*"];
+ Order -> ShippingAddress [dir=both, arrowtail=diamond, arrowhead=none, taillabel="1", headlabel="1"];
+ Payment -> Order [arrowhead=vee, taillabel="0..*", headlabel="1", label=" orderId"];
+ CartLine -> Product [arrowhead=vee, taillabel="0..*", headlabel="1", label=" product"];
+ OrderLine -> Product [arrowhead=vee, taillabel="0..*", headlabel="1", label=" productId"];
+}

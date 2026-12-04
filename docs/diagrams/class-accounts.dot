@@ -1,0 +1,16 @@
+digraph UML {
+ graph [rankdir=TB, bgcolor="transparent", nodesep=.37, ranksep=.55];
+ node [shape=record, style=filled, fillcolor="#EDF4FA", color="#3B5973", fontname="DejaVu Sans", fontsize=11, margin=".12,.08"];
+ edge [fontname="DejaVu Sans", fontsize=10, color="#425C70", labelfontcolor="#243D52", labeldistance=1.6];
+ User [label="{User|- id: UserId\l- role: UserRole\l- addresses: List\<Address\>\l|+ profileSnapshot(): User\l+ addAddress(address: Address): void\l}"];
+ Address [label="{Address|- id: AddressId\l- details: AddressDetails\l|+ updateDetails(newDetails: AddressDetails): void\l}"];
+ AddressDetails [label="{«record»\nAddressDetails|recipientName: String\lphoneNumber: MobileNumber\lpostalCode: String\ldefaultAddress: boolean\l}"];
+ Password [label="{«record»\nPassword|hashedValue: String\l|+ matches(plainText: String): boolean\l}"];
+ EmailAddress [label="{«record»\nEmailAddress|value: String\l}"];
+ MobileNumber [label="{«record»\nMobileNumber|value: String\l}"];
+ User -> Address [dir=both, arrowtail=diamond, arrowhead=none, taillabel="1", headlabel="0..*"];
+ Address -> AddressDetails [dir=both, arrowtail=diamond, arrowhead=none, taillabel="1", headlabel="1"];
+ User -> Password [arrowhead=none, taillabel="1", headlabel="1"];
+ User -> EmailAddress [arrowhead=none, taillabel="1", headlabel="0..1"];
+ User -> MobileNumber [arrowhead=none, taillabel="1", headlabel="0..1"];
+}

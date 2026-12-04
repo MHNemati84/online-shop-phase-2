@@ -1,0 +1,16 @@
+digraph UML {
+ graph [rankdir=TB,bgcolor="transparent",nodesep=.38,ranksep=.52];
+ node [fontname="DejaVu Sans",fontsize=12,color="#3B5973"];
+ edge [fontname="DejaVu Sans",fontsize=10,color="#425C70"];
+ subgraph cluster_device {
+   label="«device»  User workstation"; color="#3B5973"; style="rounded,filled"; fillcolor="#F4F7FA"; fontsize=13; fontname="DejaVu Sans";
+   terminal [shape=box3d,style=filled,fillcolor=white,label="«executionEnvironment»\nLocal terminal"];
+   subgraph cluster_jvm {
+     label="«executionEnvironment»  JVM 21+"; color="#547895"; style="rounded,filled"; fillcolor="#E5EFF8"; fontsize=12; fontname="DejaVu Sans";
+     jar [shape=note,style=filled,fillcolor=white,label="«artifact»\nonline-shop-1.0.0.jar"];
+     instance [shape=box,style=filled,fillcolor=white,label="Shop process\nCLI + services + domain\nSimulated gateway + in-memory state"];
+     jar -> instance [style=dashed,arrowhead=vee,label=" starts"];
+   }
+   terminal -> instance [dir=both,arrowhead=vee,arrowtail=vee,label=" local stdin / stdout"];
+ }
+}

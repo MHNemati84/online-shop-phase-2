@@ -1,0 +1,36 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\usepackage{fontspec}
+\definecolor{ink}{HTML}{233D51}
+\definecolor{line}{HTML}{547895}
+\definecolor{pale}{HTML}{E5EFF8}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=-.58cm, font=\sffamily\small, text=ink,
+ participant/.style={draw=line,fill=pale,minimum width=2.7cm,minimum height=7mm,align=center},
+ message/.style={-{Stealth[length=2mm]},draw=ink,
+   every node/.style={fill=white,inner xsep=1pt,inner ysep=1.5pt,font=\sffamily\scriptsize}},
+ reply/.style={message,dashed}]
+\foreach \x/\name in {0/CheckoutMenu,4/PaymentService,8/OrderService,12/PaymentGateway}{
+  \node[participant] at (\x,0) {\strut\name};
+  \draw[densely dashed,line] (\x,.55) -- (\x,15.2);
+}
+\draw[message] (0,1.58) -- node[above]{payOrder(O-1)} (4,1.58);
+\draw[message] (4,2.4) -- node[above]{orderForCurrentUser(O-1)} (8,2.4);
+\draw[reply] (8,3.35) -- node[above]{Order} (4,3.35);
+\draw[message] (4,4.5) -- node[above]{ensureOrderIsFulfillable(O-1)} (8,4.5);
+\draw[message] (4,5.65) -- node[above]{requestPayment(O-1, total)} (12,5.65);
+\draw[reply] (12,6.7) -- node[above]{PaymentOutcome} (4,6.7);
+\node[anchor=west,font=\sffamily\scriptsize] at (4.15,7.23) {Create and store a Payment attempt};
+\draw[line] (-.55,7.85) rectangle (12.65,13.7);
+\node[anchor=north west,fill=pale,inner sep=3pt] at (-.55,7.85) {alt};
+\node[anchor=west,fill=white,inner sep=1.5pt] at (.35,8.4) {[approved, exact amount, new nonblank reference]};
+\draw[message] (4,9.7) -- node[above]{markOrderPaid(O-1)} (8,9.7);
+\node[anchor=west,align=left,font=\sffamily\scriptsize] at (8.15,10.27) {Recheck and reduce stock;\\store PAID order and update cart};
+\node[anchor=east,font=\sffamily\scriptsize] at (3.85,10.5) {Mark payment SUCCESSFUL};
+\draw[dashed,line] (-.55,11.0) -- (12.65,11.0);
+\node[anchor=west] at (.22,11.57) {[otherwise]};
+\draw[message] (4,12.67) -- node[above]{markOrderPaymentFailed(O-1)} (8,12.67);
+\node[anchor=east,font=\sffamily\scriptsize] at (3.85,13.12) {Mark payment FAILED};
+\draw[reply] (4,14.7) -- node[above]{Payment snapshot} (0,14.7);
+\end{tikzpicture}
+\end{document}
