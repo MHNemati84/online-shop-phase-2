@@ -1,0 +1,16 @@
+digraph UML {
+ graph [rankdir=TB, bgcolor="transparent", nodesep=.35, ranksep=.6];
+ node [shape=record, style=filled, fillcolor="#EDF4FA", color="#3B5973", fontname="DejaVu Sans", fontsize=11, margin=".12,.08"];
+ edge [fontname="DejaVu Sans", fontsize=10, color="#425C70", labelfontcolor="#243D52", labeldistance=1.6];
+ Product [label="{Product|- id: ProductId\l- details: ProductDetails\l- stock: int\l|+ fulfillSale(quantity: Quantity): void\l+ averageRating(): double\l}"];
+ ProductDetails [label="{«record»\nProductDetails|name: String\lcategoryId: CategoryId\lprice: Money\l}"];
+ Category [label="{Category|- id: CategoryId\l- name: String\l}"];
+ User [label="{User|- id: UserId\l}"];
+ Review [label="{«record»\nReview|id: ReviewId\lauthorId: UserId\lproductId: ProductId\lrating: Rating [0..1]\lcommentText: String\l}"];
+ StockChange [label="{«record»\nStockChange|id: StockChangeId\lproductId: ProductId\lquantityChange: int\l}"];
+ Product -> ProductDetails [dir=both, arrowtail=diamond, arrowhead=none, taillabel="1", headlabel="1"];
+ Product -> Category [arrowhead=vee, taillabel="0..*", headlabel="1", label=" categoryId"];
+ Review -> Product [arrowhead=vee, taillabel="0..*", headlabel="1", label=" productId"];
+ Review -> User [arrowhead=vee, taillabel="0..*", headlabel="1", label=" authorId"];
+ StockChange -> Product [arrowhead=vee, taillabel="0..*", headlabel="1", label=" productId"];
+}

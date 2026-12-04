@@ -1,0 +1,20 @@
+digraph UML {
+ graph [rankdir=TB,bgcolor="transparent",nodesep=.35,ranksep=.5];
+ node [shape=plain,fontname="DejaVu Sans",fontsize=10];
+ edge [fontname="DejaVu Sans",fontsize=9,color="#425C70",dir=none];
+ user [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#3B5973"><TR><TD BGCOLOR="#E5EFF8"><U>customer : User</U></TD></TR><TR><TD ALIGN="LEFT">id = U-2<BR/>role = CUSTOMER</TD></TR></TABLE>>];
+ cart [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#3B5973"><TR><TD BGCOLOR="#E5EFF8"><U>cart : Cart</U></TD></TR><TR><TD ALIGN="LEFT">ownerId = U-2<BR/>lines = {}</TD></TR></TABLE>>];
+ order [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#3B5973"><TR><TD BGCOLOR="#E5EFF8"><U>order : Order</U></TD></TR><TR><TD ALIGN="LEFT">id = O-1<BR/>customerId = U-2<BR/>status = PAID<BR/>totalAmount = 49000000.00</TD></TR></TABLE>>];
+ line [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#3B5973"><TR><TD BGCOLOR="#E5EFF8"><U>item : OrderLine</U></TD></TR><TR><TD ALIGN="LEFT">productId = P-1<BR/>quantity = 2<BR/>unitPrice = 24500000.00</TD></TR></TABLE>>];
+ shipping [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#3B5973"><TR><TD BGCOLOR="#E5EFF8"><U>destination : ShippingAddress</U></TD></TR><TR><TD ALIGN="LEFT">postalCode = 1234567890</TD></TR></TABLE>>];
+ product [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#3B5973"><TR><TD BGCOLOR="#E5EFF8"><U>laptop : Product</U></TD></TR><TR><TD ALIGN="LEFT">id = P-1<BR/>stock = 3</TD></TR></TABLE>>];
+ failed [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#3B5973"><TR><TD BGCOLOR="#E5EFF8"><U>first : Payment</U></TD></TR><TR><TD ALIGN="LEFT">id = PAY-1<BR/>orderId = O-1<BR/>status = FAILED</TD></TR></TABLE>>];
+ paid [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#3B5973"><TR><TD BGCOLOR="#E5EFF8"><U>retry : Payment</U></TD></TR><TR><TD ALIGN="LEFT">id = PAY-2<BR/>orderId = O-1<BR/>status = SUCCESSFUL</TD></TR></TABLE>>];
+ user -> order [label="customerId"];
+ user -> cart [label="ownerId"];
+ order -> failed [label="orderId"];
+ order -> paid [label="orderId"];
+ order -> shipping [label="shippingAddress"];
+ order -> line [label="orderLines"];
+ line -> product [label="productId"];
+}
