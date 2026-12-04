@@ -1,0 +1,567 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xepersian}
+\settextfont{Amiri}
+\setmonofont{Latin Modern Mono}
+
+\hypersetup{colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black}
+\captionsetup{font=small}
+
+\begin{document}
+\emergencystretch=3em
+
+\begin{titlepage}
+\begin{center}
+
+{\large دانشگاه صنعتی امیرکبیر (پلی‌تکنیک تهران)}\\[0.4cm]
+{\large دانشکده ریاضی و علوم کامپیوتر}\\[1.2cm]
+{\LARGE \textbf{پروژه درس اصول طراحی نرم‌افزار}}\\[0.8cm]
+{\Large \textbf{فاز اول --- بخش دوم}}\\[0.5cm]
+{\large مدلسازی دامنه و پیاده‌سازی فروشگاه آنلاین}\\[3 cm]
+
+{\Large نام و نام خانوادگی: محمدحسین نعمتی}\\[0.2cm]
+{\Large  شماره دانشجویی: 40212048}\\[2.5cm]
+
+\end{center}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+%======================================================================
+\section{مقدمه}
+در فایل صورت‌مسئله بخش اول فاز اول، ۳۶ داستان کاربری (\lr{User Story})
+با شرایط پذیرش مشخص ارائه شده است.
+در این بخش، هدف تبدیل مفاهیم و فرایندهای استخراج‌شده به یک
+\textbf{مدل دامنه (\lr{Domain Model}) شیءگرا} و سپس
+\textbf{پیاده‌سازی کد آن در زبان جاوا} مطابق با اصول طراحی نرم‌افزار و
+الگوی لایه‌بندی مشخص‌شده است.
+
+مهم‌ترین اصل حاکم بر این سند و پیاده‌سازی،
+\textbf{هماهنگی کامل نام کلاس‌ها، متغیرها، متدها و سایر اجزای مدل با کد نهایی} است؛
+به همین دلیل جداول جزئیات کلاس‌ها در بخش~\ref{sec:classdetails}
+به صورت \emph{خودکار از روی کد کامپایل‌شده و با استفاده از \lr{Reflection}} تولید
+شده‌اند تا نام و امضای اجزای مستندشده با کد مطابقت داشته باشد.
+\emph{تعدّد و معناشناسی روابط} جداگانه و با بررسی فیلدهای واقعی اعتبارسنجی شده است.
+
+ساختار ادامه سند بدین شرح است:
+بخش~\ref{sec:architecture} معماری و لایه‌بندی برنامه را معرفی می‌کند؛
+بخش~\ref{sec:domainmodel} مدل دامنه شامل اشیاء مقداری، موجودیت‌ها و
+روابط با تعدّدشان را ارائه می‌دهد؛
+بخش~\ref{sec:mapping} سناریوهای دامنه و نگاشت فعالیت‌های ۳۶ داستان کاربری
+به متدهای لایه‌های مربوط را نشان می‌دهد؛
+بخش~\ref{sec:classdetails} جزئیات کامل تمامی کلاس‌ها در تمامی لایه‌ها را
+درج می‌کند؛ بخش‌های پایانی به قوانین کسب‌وکار، رعایت اصول
+\lr{Clean Code} و الگوهای انتزاع، و نحوه اجرای برنامه می‌پردازند.
+
+%======================================================================
+\section{معماری و لایه‌بندی برنامه}\label{sec:architecture}
+
+برنامه به صورت صریح به لایه‌های مستقل تقسیم شده است و
+هر لایه فقط به لایه‌های مجاز خود وابستگی دارد:
+
+\begin{itemize}
+  \item \textbf{لایه \lr{Model}} (بسته \lr{ir.ac.aut.shop.model}):
+  شامل تمام موجودیت‌ها (\lr{Entity})، اشیاء مقداری (\lr{Value Object}) و
+  قوانین کسب‌وکار مربوط به آن‌ها است.
+  این لایه \textbf{هیچ وابستگی به لایه‌های دیگر ندارد}
+  (نه به \lr{Service}، نه به \lr{CLI}).
+  \item \textbf{لایه \lr{Service}} (بسته \lr{ir.ac.aut.shop.service}):
+  هماهنگ‌کننده موارد کاربرد و سناریوهای سیستم
+  (\lr{UserService}، \lr{AuthService}، \lr{ProductService}، \lr{CartService}،
+  \lr{OrderService}، \lr{PaymentService}، \lr{ReviewService}،
+  \lr{InventoryService} و \lr{CategoryService}).
+  ذخیره‌سازی درون‌حافظه‌ای (\lr{Map} و \lr{List})
+  درون همین لایه و داخل خود سرویس‌ها انجام می‌شود
+  و لایه جداگانه‌ای برای آن در نظر گرفته نشده است.
+  \item \textbf{لایه \lr{CLI}} (بسته \lr{ir.ac.aut.shop.cli}):
+  لایه تعامل با کاربر از طریق ترمینال؛ دریافت ورودی و نمایش خروجی.
+  منوها سرویس‌ها را فراخوانی و خطاها را به پیام مناسب تبدیل می‌کنند.
+  کنترل مالکیت حساب و مجوز مدیر در سرویس‌ها نیز انجام می‌شود.
+  \item \textbf{لایه \lr{Main}} (کلاس \lr{OnlineShopApplication}):
+  نقطه ورود و راه‌اندازی برنامه؛ تمام لایه‌ها را به هم متصل می‌کند
+  (\lr{Composition Root}) و داده‌های نمونه را بارگذاری می‌کند.
+\end{itemize}
+
+ساختار کامل پکیج‌های پروژه (مدیریت‌شده با \lr{Maven}) به صورت زیر است:
+
+\begin{latin}
+\begin{verbatim}
+online-shop/
+|- pom.xml
+|- src/main/java/ir/ac/aut/shop/
+|  |- OnlineShopApplication.java      (Main)
+|  |- model/                         (Entities / Value Objects)
+|  |- service/                       (Use cases / In-memory storage)
+|  |  |- exception/                 (Domain errors)
+|  |- cli/                           (Terminal UI)
+|- src/test/java/ir/ac/aut/shop/ShopAcceptanceTests.java
+|- scripts/run-tests.sh
+|- tools/ClassDocDumper.java
+\end{verbatim}
+\end{latin}
+
+جهت جریان وابستگی‌ها فقط از بالا به پایین است:
+\lr{Main $\rightarrow$ CLI $\rightarrow$ Service $\rightarrow$ Model}.
+رابط \lr{PaymentGateway} مرز درگاه پرداخت را مدل می‌کند.
+\lr{Main} پیاده‌سازی \lr{SimulatedPaymentGateway} را به سازندهٔ
+\lr{OrderService} می‌دهد. هر \lr{OrderService} یک \lr{PaymentService}
+متصل به همان مخزن سفارش و همان درگاه می‌سازد. سرویس‌ها به بستهٔ \lr{CLI}
+وابستگی ندارند.
+
+%======================================================================
+\section{مدل دامنه}\label{sec:domainmodel}
+
+مدل دامنه از تفکیک مفاهیم دامنه به دو گروه
+\textbf{موجودیت‌ها} (داشتن شناسه و چرخه حیات) و
+\textbf{اشیاء مقداری} (تعریف‌شدن تنها از روی مقدار و تغییرناپذیری) ساخته شده است.
+
+\subsection{اشیاء مقداری (\lr{Value Objects})}
+
+اغلب اشیاء مقداری در این مدل ساختار تغییرناپذیر (\lr{immutable}) دارند،
+بر اساس محتوا شناخته می‌شوند و اعتبارشان هنگام ساخت بررسی می‌شود
+(جابه‌جایی \lr{Precondition} به سطح نوع، مطابق جزوه \lr{Data Abstraction}).
+یک استثنای مفهومی باید شفاف بماند: \lr{CartLine} رکوردی با فیلدهای ثابت است،
+اما به موجودیت \lr{Product} که قابل ویرایش است ارجاع دارد؛ پس از نظر حالت
+درونی محصول \emph{تغییرناپذیری عمیق} ندارد و مبلغ آن به قیمت فعلی محصول وابسته است.
+در مقابل، \lr{OrderLine} قیمت و مشخصات ضروری را مستقل از محصول ثبت می‌کند.
+
+\begin{longtable}{|p{3.6cm}|p{11cm}|}
+\caption{اشیاء مقداری لایه Model}\\
+\hline
+\textbf{شیء مقداری} & \textbf{مسئولیت و قواعد اعتبارسنجی} \\ \hline \endfirsthead
+\hline \textbf{شیء مقداری} & \textbf{مسئولیت و قواعد اعتبارسنجی} \\ \hline \endhead
+\lr{EmailAddress} & ایمیل کاربر؛ اعتبارسنجی فرمت با \lr{Pattern} و یکسان‌سازی حروف کوچک. \\ \hline
+\lr{MobileNumber} & شماره موبایل؛ تنها قالب \lr{09} به‌همراه ۹ رقم پذیرفته می‌شود. \\ \hline
+\lr{Password} & تأییدگر رمز عبور؛ مشتق‌شده با \lr{PBKDF2-HMAC-SHA256} و \lr{salt} تصادفی مستقل برای هر رمز؛ متن خام ذخیره نمی‌شود. \\ \hline
+\lr{Money} & مبلغ مالی؛ نامنفی، با مقیاس دو رقم اعشار و عملیات \lr{add} و \lr{multiply}. \\ \hline
+\lr{Quantity} & تعداد؛ همیشه مثبت. \\ \hline
+\lr{Rating} & امتیاز؛ فقط مقدار صحیح بین ۱ تا ۵ (\lr{MIN\_RATING} تا \lr{MAX\_RATING}). \\ \hline
+\lr{AddressDetails} & مشخصات کامل آدرس بدون شناسه؛ فیلدهای خالی و کد پستی غیر ۱۰ رقمی رد می‌شوند. \\ \hline
+\lr{ShippingAddress} & تصویر لحظه‌ای آدرس ارسال در لحظه ثبت سفارش؛ تغییرات بعدی آدرس کاربر روی آن اثری ندارد. \\ \hline
+\lr{ProductDetails} & رکورد تغییرناپذیر مشخصات محصول (نام، توضیح، قیمت، دسته، برند، تصاویر)؛ ویرایش با جایگزین‌کردن رکورد انجام می‌شود. \\ \hline
+\lr{ProductFilter} & معیارهای فیلتر محصول؛ شیء تغییرناپذیر با برابری مبتنی بر مقدار، متدهای \lr{with*} و \lr{matches}. \\ \hline
+\lr{CartLine} & جزء مقداری سبد بدون شناسه مستقل؛ ارجاع مستقیم به \lr{Product} (قابل تغییر) و \lr{Quantity} معتبر؛ مبلغ براساس قیمت فعلی محاسبه می‌شود. \\ \hline
+\lr{OrderLine} & رکورد قلم سفارش بدون شناسه مستقل؛ تصویر لحظه‌ای از شناسه، نام، برند، قیمت واحد و تعداد؛ تغییر محصولات آینده روی آن اثری ندارد. \\ \hline
+\lr{UserId} تا \lr{StockChangeId} & هشت شناسه نوع‌دار (\lr{UserId}، \lr{ProductId}، \lr{CategoryId}، \lr{OrderId}، \lr{PaymentId}، \lr{ReviewId}، \lr{AddressId}، \lr{StockChangeId}) که ارجاع‌های بین موجودیت‌ها را از نظر نوع امن می‌کنند. \\ \hline
+\end{longtable}
+
+\subsection{موجودیت‌ها (\lr{Entities})}
+
+موجودیت‌ها شناسه مستقل و چرخه حیات مشخص دارند؛ حتی در مورد رکوردهای
+تغییرناپذیری مانند \lr{Review} و \lr{StockChange}، شناسه یکتا مبنای
+ردیابی آن‌هاست. \lr{CartLine} و \lr{OrderLine} به دلیل نداشتن شناسه
+مستقل، در این سند در گروه اشیاء مقداری طبقه‌بندی شده‌اند.
+
+\begin{longtable}{|p{3.2cm}|p{11.4cm}|}
+\caption{موجودیت‌های لایه Model}\\
+\hline
+\textbf{موجودیت} & \textbf{مسئولیت و رفتارهای کلیدی} \\ \hline \endfirsthead
+\hline \textbf{موجودیت} & \textbf{مسئولیت و رفتارهای کلیدی} \\ \hline \endhead
+\lr{User} & حساب مشتری/مدیر؛ به‌روزرسانی پروفایل، تغییر رمز، مدیریت آدرس‌ها با قاعده آدرس پیش‌فرض. \\ \hline
+\lr{Address} & آدرس قابل ویرایش کاربر؛ \lr{updateDetails} و تغییر پرچم پیش‌فرض. \\ \hline
+\lr{Category} & دسته‌بندی محصول با وضعیت فعالیت. \\ \hline
+\lr{Product} & محصول؛ قیمت و موجودی منفی ممنوع، \lr{changeStock} هرگز به کمتر از صفر نمی‌رسد، \lr{fulfillSale} موجودی را کم و فروش را ثبت می‌کند، \lr{averageRating} میانگین امتیازها. \\ \hline
+\lr{Cart} & سبد خرید به صورت \lr{ADT} با نگاشت \lr{ProductId} به \lr{CartLine}؛ نادست‌نمایش (Rep Exposure) ندارد و \lr{checkRep} ناوردایی نمایش (\lr{RI}) را بررسی می‌کند. \\ \hline
+\lr{Order} & سفارش ثبت‌شده با تصویر ثابت اقلام و آدرس؛ تغییر وضعیت ثبت‌شده از مسیر سرویس پرداخت و با جایگزینی سفارش توسط \lr{OrderService} انجام می‌شود. \\ \hline
+\lr{Payment} & یک اقدام پرداخت؛ \lr{markSuccessful} تنها یک بار قابل فراخوانی است (جلوگیری از ثبت دوباره پرداخت موفق). \\ \hline
+\lr{Review} & نظر ثبت‌شده یک کاربر برای محصول با امتیاز اختیاری؛ ثبت فقط امتیاز از طریق \lr{addRating} مستقل است. \\ \hline
+\lr{StockChange} & سابقه حسابرسی تغییر موجودی انبار. \\ \hline
+\end{longtable}
+
+\subsection{روابط و تعدّد (\lr{Multiplicity / Relationships})}
+
+برای برطرف‌شدن هرگونه ابهام در جهت خواندن تعدّد، در جدول زیر برای
+\textbf{هر جهت، یک ستون جداگانه} اختصاص داده شده است. ستون «\textbf{تعداد B برای یک A}»
+می‌گوید هر نمونه از A با چند نمونه از B ارتباط دارد؛ ستون «\textbf{تعداد A برای یک B}»
+جهت معکوس را بیان می‌کند. برای مثال، در سطر \lr{User--Address}،
+هر \lr{User} با \lr{0..*} آدرس و هر \lr{Address} با دقیقاً \lr{1} کاربر مرتبط است.
+در اصطلاح UML، این اعداد به‌ترتیب کنار انتهای B و A قرار می‌گیرند.
+\lr{0..1} به معنی صفر یا یک، \lr{0..*} به معنی صفر یا بیشتر و
+\lr{1..*} به معنی یک یا بیشتر است.
+
+\textbf{تفکیک مهم:} «ترکیب/ارجاع مستقیم» با وجود فیلد شیئی یا مجموعه‌ای
+در یک کلاس پیاده‌سازی شده است؛ «رابطه منطقی با شناسه» از راه
+\lr{UserId}، \lr{ProductId}، \lr{OrderId} یا نقشه نگهداری سرویس
+برقرار است و به معنای داشتن فیلد حاوی خود شیء مقصد نیست.
+جدول روابط چرخه حیات مفاهیم در مسیر رسمی سرویس‌ها را نشان می‌دهد.
+عدد یک در سمت مالکِ یک شیء مقداری، مالکیت مفهومی آن مقدار در این مسیر را بیان می‌کند،
+نه انحصار ارجاع در حافظه: رکوردهای تغییرناپذیر مانند \lr{AddressDetails}،
+\lr{ProductDetails}، \lr{ShippingAddress} و \lr{OrderLine} می‌توانند بدون خطر
+میان چند شیء به اشتراک گذاشته شوند؛ سازنده‌ها چنین اشتراکی را ممنوع نمی‌کنند.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2.7pt}
+\begin{longtable}{|p{2.4cm}|p{2.4cm}|p{1.58cm}|p{1.58cm}|p{6.17cm}|}
+\caption{تعدّد دقیق روابط دامنه؛ A و B نام دو مفهوم هستند}\\
+\hline
+\textbf{مفهوم A} & \textbf{مفهوم B} & \textbf{B برای یک A} & \textbf{A برای یک B} & \textbf{نوع رابطه و شاهد در کد} \\ \hline \endfirsthead
+\hline
+\textbf{مفهوم A} & \textbf{مفهوم B} & \textbf{B برای یک A} & \textbf{A برای یک B} & \textbf{نوع رابطه و شاهد در کد} \\ \hline \endhead
+\lr{User} & \lr{Password} & \lr{1} & \lr{1} & مقدار تأییدگر رمز حساب ثبت‌شده؛ فیلد \lr{User.password}. نسخهٔ نمایشی پروفایل تأییدگر ندارد. \\ \hline
+\lr{User} & \lr{EmailAddress} & \lr{0..1} & \lr{1} & فیلد \lr{User.email}؛ هر مقدار ثبت‌شده به یک حساب تعلق دارد. \\ \hline
+\lr{User} & \lr{MobileNumber} & \lr{0..1} & \lr{1} & فیلد \lr{User.mobile}؛ هر مقدار ثبت‌شده به یک حساب تعلق دارد. داشتن حداقل یکی از ایمیل و موبایل الزامی است. \\ \hline
+\lr{User} & \lr{Address} & \lr{0..*} & \lr{1} & ترکیب مستقیم؛ فهرست \lr{User.addresses} و مدیریت چرخه حیات در \lr{User}. \\ \hline
+\lr{Address} & \lr{AddressDetails} & \lr{1} & \lr{1} & ترکیب مستقیم؛ فیلد \lr{Address.details}. مشخصات جایگزین می‌شود نه هویت آدرس. \\ \hline
+\lr{User} & \lr{Cart} & \lr{0..1} & \lr{1} & ارتباط منطقی؛ \lr{CartService.cartsByOwnerId} و \lr{Cart.ownerId}. سبد ذخیره‌شده هنگام نخستین افزودن محصول ایجاد می‌شود. \\ \hline
+\lr{Cart} & \lr{CartLine} & \lr{0..*} & \lr{1} & ترکیب مستقیم؛ \lr{Cart.lines} نگاشتی از \lr{ProductId} به \lr{CartLine} است. \\ \hline
+\lr{CartLine} & \lr{Product} & \lr{1} & \lr{0..*} & ارجاع مستقیم؛ \lr{CartLine.product}. یک محصول می‌تواند در چند سبد حضور داشته باشد. \\ \hline
+\lr{Category} & \lr{Product} & \lr{0..*} & \lr{1} & رابطه منطقی با \lr{ProductDetails.categoryId}؛ هر محصول یک شناسه دسته‌بندی معتبر دارد. \\ \hline
+\lr{Product} & \lr{ProductDetails} & \lr{1} & \lr{1} & ترکیب مستقیم؛ فیلد \lr{Product.details}. یک شیء مشخصات فعلی برای هر محصول. \\ \hline
+\lr{User} & \lr{Order} & \lr{0..*} & \lr{1} & رابطه منطقی با \lr{Order.customerId} و نگهداری در \lr{OrderService}. \\ \hline
+\lr{Order} & \lr{OrderLine} & \lr{1..*} & \lr{1} & ترکیب مستقیم؛ فهرست تغییرناپذیر \lr{Order.orderLines}، سفارش بدون قلم ممنوع. \\ \hline
+\lr{Order} & \lr{ShippingAddress} & \lr{1} & \lr{1} & ترکیب مستقیم؛ \lr{Order.shippingAddress}، تصویر لحظه‌ای آدرس در زمان سفارش. \\ \hline
+\lr{Order} & \lr{Payment} & \lr{0..*} & \lr{1} & رابطه منطقی با \lr{Payment.orderId} و \lr{PaymentService.paymentsById}؛ هر تلاش پرداخت یک سابقه مستقل است. \\ \hline
+\lr{User} & \lr{Review} & \lr{0..*} & \lr{1} & رابطه منطقی با \lr{Review.authorId}؛ هر نظر یک نویسنده دارد. \\ \hline
+\lr{Product} & \lr{Review} & \lr{0..*} & \lr{1} & رابطه منطقی با \lr{Review.productId}؛ نظرات در \lr{ReviewService} نگهداری می‌شوند. \\ \hline
+\lr{Product} & \lr{StockChange} & \lr{0..*} & \lr{1} & رابطه منطقی با \lr{StockChange.productId}؛ سابقه در \lr{InventoryService}. \\ \hline
+\lr{Product} & \lr{OrderLine} & \lr{0..*} & \lr{1} & \textbf{ارجاع تاریخی با شناسه}؛ \lr{OrderLine.productId}. تمام مشخصات ضروری قلم Snapshot هستند؛ فیلد مستقیم \lr{Product} در \lr{OrderLine} وجود ندارد. \\ \hline
+\end{longtable}
+\endgroup
+
+\subsubsection*{نمای تصویری روابط دامنه}
+این شکل‌ها مکمل جدول‌اند؛ \textbf{عدد روی پیکان A به B فقط تعداد B به ازای یک A} است
+و تعداد جهت معکوس با دقت در جدول بالا آمده است.
+خط پیوسته یعنی فیلد/مجموعه شیئی مستقیم و خط‌چین یعنی ارتباط منطقی با شناسه
+یا نقشه در سرویس. شکل‌ها \lr{Domain Class Relationship Views} هستند،
+نه نمودارهای فرآیند \lr{Domain Story}.
+
+\begin{center}
+\includegraphics[width=0.94\linewidth,keepaspectratio]{diagrams/catalog.pdf}
+\\[0.3em]
+\small نمای موجودیت‌های پروفایل، کاتالوگ و نظرات
+\end{center}
+
+\begin{center}
+\includegraphics[width=0.94\linewidth,keepaspectratio]{diagrams/checkout.pdf}
+\\[0.3em]
+\small نمای سبد خرید، سفارش و پرداخت
+\end{center}
+
+\subsubsection*{وابستگی‌های طراحی بین لایه‌ها (خارج از تعدّد دامنه)}
+«استفاده» یا «پیاده‌سازی رابط» رابطه شیئی دامنه نیست؛ بنابراین برای
+آن‌ها تعدّد \lr{1}/\lr{0..*} جعل نمی‌شود. وابستگی‌ها در جهت زیرند:
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|p{4.2cm}|p{4.9cm}|p{5.15cm}|}
+\caption{وابستگی و جهت در طراحی لایه‌ای}\\
+\hline
+\textbf{وابسته (مبدأ)} & \textbf{وابستگی (مقصد)} & \textbf{معنا} \\ \hline \endfirsthead
+\hline \textbf{وابسته (مبدأ)} & \textbf{وابستگی (مقصد)} & \textbf{معنا} \\ \hline \endhead
+\lr{OnlineShopApplication} & \lr{Service / CLI} & ایجاد و اتصال اجزای اصلی در نقطه ورود. \\ \hline
+\lr{OnlineShopCli} و منوهای \lr{CLI} & \lr{AuthService} و سایر سرویس‌ها & فراخوانی موارد کاربرد از مسیر نمایش؛ بدون منطق پایدار دامنه. \\ \hline
+\lr{CartService} & \lr{ProductService / AuthService} & بررسی محصول و مالکیت سبد پیش از تغییر. \\ \hline
+\lr{AuthService} & \lr{UserService} & اعتبارسنجی حساب، ثبت شناسهٔ نشست و کنترل نقش. \\ \hline
+\lr{ProductService} & \lr{CategoryService / AuthService} & بررسی دسته‌بندی و کنترل مجوز مدیر. \\ \hline
+\lr{CategoryService} & \lr{AuthService} & ایجاد دسته‌بندی برای مدیر. \\ \hline
+\lr{InventoryService} & \lr{ProductService / AuthService} & کنترل مجوز مدیر و ثبت تغییر موجودی. \\ \hline
+\lr{OrderService} & \lr{AuthService / PaymentService} & کنترل مالک یا مدیر و ساخت سرویس پرداخت متصل به درگاه. \\ \hline
+\lr{OrderService} & \lr{UserService / CartService / ProductService} & اعتبارسنجی مالکیت آدرس، سبد، سفارش و موجودی. \\ \hline
+\lr{ReviewService} & \lr{UserService / ProductService / OrderService} & بررسی هویت نویسنده و سابقه خرید. \\ \hline
+\lr{PaymentService} & \lr{PaymentGateway / OrderService} & وابستگی به رابط درگاه و هماهنگی وضعیت سفارش. \\ \hline
+\lr{\footnotesize SimulatedPaymentGateway} & \lr{PaymentGateway} & پیاده‌سازی رابط \lr{implements}، نه ارتباط دامنه. \\ \hline
+\end{longtable}
+\endgroup
+
+%======================================================================
+\section{فعالیت‌ها و نگاشت به متدها}\label{sec:mapping}
+
+سناریوهای زیر از متن بخش اول بازسازی شده‌اند. شمارهٔ هر ردیف دامنهٔ
+داستان‌های کاربری را مشخص می‌کند و گام‌ها کنشگر، فعالیت و شیء کاری را
+به ترتیب وقوع بیان می‌کنند. نمودارهای تحویلی بخش اول در مستندات در دسترس
+این بازبینی نبودند. جدول بعدی متدهای متناظر هر داستان را نشان می‌دهد.
+
+\begin{longtable}{|p{2cm}|p{12.3cm}|}
+\caption{ردیابی فعالیت‌های سناریوهای دامنه به داستان‌های کاربری}\\
+\hline
+\textbf{شماره} & \textbf{فعالیت‌ها به ترتیب وقوع} \\ \hline \endfirsthead
+\hline \textbf{شماره} & \textbf{فعالیت‌ها به ترتیب وقوع} \\ \hline \endhead
+۱ تا ۳ & ۱. مهمان مشخصات و رمز حساب را وارد می‌کند. ۲. فروشگاه حساب و کد بازیابی را ایجاد می‌کند. ۳. مشتری با شناسه و رمز وارد می‌شود. ۴. مشتری نشست خود را می‌بندد. \\ \hline
+۴ & ۱. مشتری شناسهٔ حساب و کد بازیابی را وارد می‌کند. ۲. فروشگاه کد را بررسی و رمز جدید را ثبت می‌کند. \\ \hline
+۵ تا ۷ & ۱. مشتری پروفایل خود را می‌بیند. ۲. مشخصات حساب را به‌روز می‌کند. ۳. آدرس ارسال را اضافه، ویرایش یا حذف می‌کند. \\ \hline
+۸ تا ۱۴ & ۱. مشتری دسته‌بندی‌ها و فهرست محصولات فعال را می‌بیند. ۲. با جست‌وجو، فیلتر یا مرتب‌سازی محصول را پیدا می‌کند. ۳. مشخصات، تصاویر، امتیاز و نظرات محصول را می‌خواند. \\ \hline
+۱۵ تا ۱۹ & ۱. مشتری محصول و تعداد را به سبد می‌افزاید. ۲. فروشگاه اقلام سبد و جمع قیمت را نشان می‌دهد. ۳. مشتری تعداد را تغییر می‌دهد، قلمی را حذف می‌کند یا سبد را خالی می‌کند. \\ \hline
+۲۰ تا ۲۳ و ۲۵ & ۱. مشتری خرید از سبد را آغاز و آدرس خود را انتخاب می‌کند. ۲. فروشگاه موجودی را بررسی، سفارش را ثبت و مبلغ را اعلام می‌کند. ۳. مشتری پرداخت همان سفارش را درخواست می‌کند. ۴. درگاه نتیجه را می‌دهد و فروشگاه پس از تأیید مبلغ، سفارش را پرداخت‌شده ثبت می‌کند. \\ \hline
+۲۴ & ۱. مشتری پرداخت سفارش را درخواست می‌کند. ۲. درگاه پرداخت را رد می‌کند. ۳. فروشگاه وضعیت ناموفق را ثبت و نمایش می‌دهد. ۴. مشتری در صورت امکان دوباره اقدام می‌کند. \\ \hline
+۲۶ تا ۲۷ & ۱. مشتری فهرست سفارش‌های خودش را می‌بیند. ۲. سفارش را انتخاب می‌کند. ۳. فروشگاه مالکیت را بررسی و اقلام، مبلغ، آدرس و وضعیت را نمایش می‌دهد. \\ \hline
+۲۸ تا ۲۹ & ۱. مدیر موجودی محصول را می‌بیند. ۲. مدیر مقدار تغییر را وارد می‌کند. ۳. فروشگاه موجودی و سابقهٔ تغییر را ثبت می‌کند. \\ \hline
+۳۰ تا ۳۲ & ۱. مشتری محصول خریداری‌شده را انتخاب می‌کند. ۲. متن نظر یا امتیاز را ثبت می‌کند. ۳. سایر مشتریان نظرهای معتبر را با نام پوشیدهٔ نویسنده می‌خوانند. \\ \hline
+۳۳ تا ۳۶ & ۱. مدیر مشخصات و دسته‌بندی محصول را ثبت یا ویرایش می‌کند. ۲. مدیر محصولی را غیرفعال می‌کند. ۳. مدیر فهرست سفارش‌ها را می‌بیند و بر اساس وضعیت فیلتر می‌کند. \\ \hline
+\end{longtable}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|p{0.9cm}|p{3.5cm}|p{2.2cm}|p{3.4cm}|p{4.3cm}|}
+\caption{نگاشت داستان‌های کاربری به متدها و اجزای مدل}\\
+\hline
+\textbf{ر} & \textbf{داستان کاربری} & \textbf{لایه} & \textbf{کلاس} & \textbf{متد / اجزای درگیر} \\ \hline \endfirsthead
+\hline \textbf{ر} & \textbf{داستان کاربری} & \textbf{لایه} & \textbf{کلاس} & \textbf{متد / اجزای درگیر} \\ \hline \endhead
+1 & ثبت‌نام & Service & \lr{UserService} & \lr{register}; اعتبارسنجی \lr{EmailAddress}، \lr{MobileNumber}، \lr{Password} \\ \hline
+2 & ورود & Service & \lr{AuthService} & \lr{login} \\ \hline
+3 & خروج & Service & \lr{AuthService} & \lr{logout} \\ \hline
+4 & فراموشی رمز عبور & Service & \lr{AuthService} & \lr{resetPassword} \\ \hline
+5 & مشاهده پروفایل & Service & \lr{UserService} & \lr{viewProfile} (بدون نمایش رمز عبور) \\ \hline
+6 & ویرایش پروفایل & Service & \lr{UserService} & \lr{updateProfile} \\ \hline
+7 & مدیریت آدرس & Service/Model & \lr{UserService}، \lr{User}، \lr{Address} & \lr{addAddress}، \lr{updateAddress}، \lr{removeAddress}، \lr{AddressDetails} \\ \hline
+8 & مشاهده محصولات & Service & \lr{ProductService} & \lr{listActiveProducts} (فقط فعال‌ها) \\ \hline
+9 & مشاهده جزئیات محصول & CLI/Service & \lr{CatalogMenu}، \lr{ProductService}، \lr{ReviewService} & \lr{viewProductDetails}، \lr{findProduct}، \lr{reviewsOf} \\ \hline
+10 & جست‌وجوی محصول & Service & \lr{ProductService} & \lr{searchProducts} (حداکثر ۱۰۰ کاراکتر) \\ \hline
+11 & فیلتر محصولات & Service/Model & \lr{ProductService}، \lr{ProductFilter} & \lr{filterProducts}، \lr{matches} \\ \hline
+12 & مرتب‌سازی محصولات & Service/Model & \lr{ProductService}، \lr{SortOption} & \lr{sortProducts} \\ \hline
+13 & مشاهده دسته‌بندی‌ها & Service & \lr{CategoryService} & \lr{listActiveCategories} \\ \hline
+14 & محصولات یک دسته & Service & \lr{ProductService} & \lr{listActiveProductsByCategory} \\ \hline
+15 & افزودن به سبد & Service/Model & \lr{CartService}، \lr{Cart} & \lr{addToCart}، \lr{addProduct} (افزایش تعداد در صورت وجود) \\ \hline
+16 & مشاهده سبد & Service/Model & \lr{CartService}، \lr{Cart} & \lr{viewCart}، \lr{totalAmount} (محاسبه توسط سیستم) \\ \hline
+17 & تغییر تعداد & Service/Model & \lr{CartService}، \lr{Cart} & \lr{changeQuantity} \\ \hline
+18 & حذف از سبد & Service/Model & \lr{CartService}، \lr{Cart} & \lr{removeProduct} \\ \hline
+19 & خالی کردن سبد & Service/Model & \lr{CartService}، \lr{Cart} & \lr{clearCart}، \lr{clear} \\ \hline
+20 & شروع فرایند خرید & Service & \lr{OrderService} & \lr{placeOrder} (سبد پر، محصولات موجود، مبلغ توسط سیستم) \\ \hline
+21 & انتخاب آدرس ارسال & CLI/Service & \lr{CheckoutMenu}، \lr{UserService} & \lr{selectShippingAddress}، \lr{addressOf} (مالکیت آدرس) \\ \hline
+22 & مشاهده مبلغ نهایی & Service & \lr{OrderService} & \lr{finalAmountOf} \\ \hline
+23 & پرداخت سفارش & Service/Model & \lr{PaymentService}، \lr{OrderService}، \lr{Order} & \lr{payOrder}، \lr{markOrderPaid}، \lr{withPaidStatus} \\ \hline
+24 & پرداخت ناموفق & Service/Model & \lr{PaymentService}، \lr{OrderService}، \lr{Order} & \lr{payOrder}، \lr{markOrderPaymentFailed}، \lr{withFailedPaymentStatus} \\ \hline
+25 & تأیید پرداخت & Service & \lr{PaymentGateway}، \lr{PaymentService} & \lr{requestPayment}، \lr{isConfirmedPayment} (تساوی مبالغ و یک‌بار ثبت) \\ \hline
+26 & مشاهده سفارش‌ها & Service & \lr{OrderService} & \lr{ordersOf} (با وضعیت هر سفارش) \\ \hline
+27 & جزئیات سفارش & Service & \lr{OrderService} & \lr{viewOrderDetails} (بررسی مالکیت) \\ \hline
+28 & مشاهده موجودی & Service & \lr{InventoryService} & \lr{viewStock} (فقط مدیر) \\ \hline
+29 & تغییر موجودی & Service/Model & \lr{InventoryService}، \lr{Product} & \lr{changeStock}؛ \lr{StockChange} ثبت سابقه، جلوگیری از منفی شدن \\ \hline
+30 & ثبت نظر & Service & \lr{ReviewService} & \lr{addReview} (خرید لازم، متن غیرخالی و محدود) \\ \hline
+31 & امتیاز دادن & Service & \lr{ReviewService} & \lr{addRating}؛ \lr{Rating} (۱ تا ۵) \\ \hline
+32 & مشاهده نظرات & Service & \lr{ReviewService} & \lr{reviewsOf}، \lr{maskedDisplayName} (پنهان‌سازی اطلاعات شخصی) \\ \hline
+33 & ایجاد محصول & Service & \lr{ProductService} & \lr{createProduct}؛ \lr{ProductDetails} \\ \hline
+34 & ویرایش محصول & Service & \lr{ProductService} & \lr{updateProduct} \\ \hline
+35 & غیرفعال‌سازی محصول & Service/Model & \lr{ProductService}، \lr{Product} & \lr{deactivateProduct}، \lr{deactivate} (سفارش‌های پیشین دست‌نخورده) \\ \hline
+36 & مدیریت سفارش‌ها & Service & \lr{OrderService} & \lr{listAllOrders}، \lr{listOrdersByStatus} (بدون اطلاعات حساس پرداخت) \\ \hline
+\end{longtable}
+\endgroup
+
+%======================================================================
+\section{جزئیات کامل کلاس‌ها}\label{sec:classdetails}
+
+در این بخش تمام اجزای تمامی کلاس‌ها در تمامی لایه‌ها
+(\lr{Model}، \lr{Service}، \lr{CLI} و \lr{Main}) با ذکر نوع دادهٔ فیلدها، سطح دسترسی و ورودی و خروجی متدها نمایش داده می‌شود.
+این جداول به صورت خودکار از روی کد کامپایل‌شده و با ابزار
+\lr{tools/ClassDocDumper.java} (مبتنی بر \lr{Reflection}) تولید شده‌اند؛
+بنابراین نام فیلدها و امضای متدهای نمایش‌داده‌شده به‌طور ماشینی با کد نهایی مقایسه می‌شود؛ این بررسی به‌تنهایی درستی منطق برنامه را اثبات نمی‌کند.
+برای خوانایی بیشتر، پیشوند بسته‌ها (مانند \lr{ir.ac.aut.shop.model.}) از
+انواع حذف شده است.
+نوع زبانی \lr{record} صرفاً نحوه پیاده‌سازی است؛ طبقه‌بندی دامنه از فصل مدل
+تعیین می‌شود و \lr{Review} و \lr{StockChange} همچنان موجودیت هستند.
+سازنده‌های بدون ورودی و متدهای عمومی تولیدشده برای \lr{record} و \lr{enum}
+نیز درج شده‌اند. فقط اجزای مصنوعی داخلی کامپایلر حذف شده‌اند؛ دو پارامتر پنهان
+سازنده \lr{enum} جزء امضای تعریف‌شده در سورس نیستند و نمایش داده نمی‌شوند.
+
+\input{class-tables.tex}
+
+%======================================================================
+\section{قوانین کسب‌وکار پیاده‌سازی‌شده}\label{sec:businessrules}
+
+جدول زیر قوانین مهم دامنه و محل دقیق اعمال آن‌ها را نشان می‌دهد:
+
+\begin{longtable}{|p{7.4cm}|p{7.2cm}|}
+\caption{قوانین کسب‌وکار و محل اعمال}\\
+\hline
+\textbf{قانون} & \textbf{محل اعمال} \\ \hline \endfirsthead
+\hline \textbf{قانون} & \textbf{محل اعمال} \\ \hline \endhead
+ایمیل باید فرمت صحیح داشته باشد & \lr{EmailAddress} (سازنده) \\ \hline
+شماره موبایل با قالب \lr{09xxxxxxxxx} & \lr{MobileNumber} (سازنده) \\ \hline
+رمز عبور به صورت تأییدگر یک‌طرفه و نمک‌دار ذخیره می‌شود & \lr{Password.fromPlainText} (\lr{PBKDF2-HMAC-SHA256}) \\ \hline
+ایمیل/موبایل تکراری پذیرفته نمی‌شود & \lr{UserService.register}، \lr{ensureIdentifierIsNew} \\ \hline
+اطلاعات ورود اشتباه خطای مناسب می‌دهد & \lr{AuthService.login}، \lr{InvalidCredentialsException} \\ \hline
+پس از خروج دسترسی به بخش‌های کاربران قطع می‌شود & \lr{AuthService.logout} و کنترل جریان در \lr{OnlineShopCli} \\ \hline
+کد پستی ۱۰ رقمی و فیلدهای آدرس غیرخالی & \lr{AddressDetails} (سازنده) \\ \hline
+قیمت و موجودی محصول نامنفی & \lr{Money}، \lr{Product} (سازنده و \lr{changeStock}) \\ \hline
+فقط محصولات فعال در فهرست/جست‌وجو/فیلتر & \lr{ProductService.listActiveProducts} و متدهای وابسته \\ \hline
+حداکثر ۱۰۰ کاراکتر عبارت جست‌وجو & \lr{ProductService}؛ ثابت \lr{MAX\_SEARCH\_LENGTH} \\ \hline
+حداقل قیمت $\leq$ حداکثر قیمت در فیلتر & \lr{ProductFilter.withPriceRange} \\ \hline
+امتیاز فقط بین ۱ تا ۵ & \lr{Rating} (سازنده) \\ \hline
+تعداد انتخاب $\leq$ موجودی (در افزودن و تغییر تعداد) & \lr{Cart.addProduct}، \lr{Cart.changeQuantity}، \lr{CartService} \\ \hline
+مبلغ کل توسط سیستم محاسبه و هنگام ثبت سفارش با جمع اقلام تطبیق داده می‌شود & \lr{Cart.totalAmount}، \lr{Order} (سازنده) \\ \hline
+سبد خالی قابل ثبت سفارش نیست & \lr{OrderService.placeOrder}، \lr{EmptyCartException} \\ \hline
+آدرس ارسال باید به همان کاربر تعلق داشته باشد & \lr{UserService.addressOf} \\ \hline
+سفارش پرداخت‌شده دوباره پرداخت نمی‌شود & \lr{Order.withPaidStatus}، \lr{PaymentService.payOrder}، \lr{PaymentNotAllowedException} \\ \hline
+پرداخت ناموفق سفارش را پرداخت‌شده نمی‌کند؛ پرداخت مجدد ممکن است & \lr{Order.withFailedPaymentStatus}، \lr{Order.isPayable} \\ \hline
+تساوی مبلغ پرداخت با سفارش، مرجع غیرخالی و عدم ثبت دوباره تراکنش موفق & \lr{PaymentService.isConfirmedPayment}، \lr{successfulPaymentIdsByReference} \\ \hline
+پس از پرداخت موفق موجودی کم و فروش ثبت می‌شود؛ فقط اقلام همان سفارش از سبد کسر می‌شوند & \lr{OrderService.markOrderPaid}، \lr{Product.fulfillSale} \\ \hline
+موجودی هرگز منفی نمی‌شود و تغییر آن ثبت می‌شود & \lr{Product.changeStock}، \lr{InventoryService.changeStock}، \lr{StockChange} \\ \hline
+ثبت نظر/امتیاز تنها برای محصول خریداری‌شده (سفارش پرداخت‌شده) & \lr{ReviewService.addReview}/\lr{addRating}، \lr{OrderService.hasPurchased} \\ \hline
+متن نظر غیرخالی و حداکثر ۵۰۰ کاراکتر & \lr{ReviewService}؛ ثابت \lr{MAX\_COMMENT\_LENGTH} \\ \hline
+نمایش نظرات بدون اطلاعات شخصی نویسندگان & \lr{ReviewService.maskedDisplayName} \\ \hline
+عملیات مدیریتی تنها با نقش مدیر & کنترل نقش در \lr{AuthService.requireAdmin} در سرویس‌های مرتبط و کنترل نقش در \lr{AdminMenu} \\ \hline
+اطلاعات حساس پرداخت در فهرست مدیر نمایش داده نمی‌شود & \lr{OrderService.listAllOrders} (فقط وضعیت سفارش) \\ \hline
+غیرفعال‌سازی محصول، سفارش‌های پیشین را تغییر نمی‌دهد & \lr{OrderLine} (تصویر لحظه‌ای) و \lr{Product.deactivate} \\ \hline
+\end{longtable}
+
+%======================================================================
+\section{رعایت اصول \lr{Clean Code} و الگوهای انتزاع}\label{sec:cleancode}
+
+\subsection{نام‌گذاری معنادار و یکدست}
+\begin{itemize}
+  \item کلاس‌ها و رکوردها با \lr{PascalCase}، متدها و فیلدها با \lr{camelCase} و
+  ثابت‌ها با \lr{UPPER\_SNAKE\_CASE} (مانند \lr{MAX\_SEARCH\_LENGTH}).
+  \item نام متدها فعل یا عبارت فعلی است (\lr{placeOrder}، \lr{deactivateProduct}،
+  \lr{hasPurchased}) و متدهای پرسشی به شکل سؤال
+  (\lr{isEmpty}، \lr{isPayable}، \lr{isPurchasable}).
+  \item برای هر مفهوم در کل پروژه تنها یک واژه به کار رفته است
+  (مثلاً «افزودن به مجموعه» همیشه \lr{add}، حذف همیشه \lr{remove}).
+\end{itemize}
+
+\subsection{توابع کوچک و تک‌منظوره}
+هر متد تنها یک کار انجام می‌دهد؛ نمونه آن \lr{OrderService.placeOrder} است که
+به صورت فهرست مراحل خوانده می‌شود و جزئیات هر مرحله در متد جداگانه‌ای
+(\lr{validateCartIsStillPurchasable}، \lr{buildOrderLines}) قرار دارد؛
+این همان قاعده \lr{Stepdown Rule} در جزوه \lr{Clean Code} است.
+
+\subsection{حذف اعداد و رشته‌های جادویی}
+مقادیر مرزی با ثابت‌های نام‌دار و گزینه‌های محدود با \lr{enum} مشخص شده‌اند.
+برای نمونه، طول جست‌وجو با \lr{MAX\_SEARCH\_LENGTH}، طول نظر با
+\lr{MAX\_COMMENT\_LENGTH} و مرزهای امتیاز با
+\lr{MIN\_RATING} و \lr{MAX\_RATING} کنترل می‌شود.
+مقادیر وضعیت و مرتب‌سازی نیز در \lr{OrderStatus}، \lr{PaymentStatus}،
+\lr{SortOption} و \lr{UserRole} تعریف شده‌اند.
+
+\subsection{شرط‌های نگه‌بان (\lr{Guard Clause}) و رد زودهنگام ورودی}
+اعتبارسنجی ورودی‌ها در ابتدای متدها انجام و خطای \lr{IllegalArgumentException}
+با پیام معنادار فارسی پرتاب می‌شود؛
+بدنه اصلی متدها بدون تودرتویی عمیق نوشته شده است.
+
+\subsection{تفکیک فرمان از پرسش (\lr{Command-Query Separation})}
+متدهای پرسشی مانند \lr{finalAmountOf}، \lr{quantityOf} و
+\lr{averageRating} وضعیت را تغییر نمی‌دهند.
+متد \lr{CartService.viewCart} نسخهٔ مستقلی از سبد برمی‌گرداند.
+برای مشتری بدون سبد، نتیجه یک سبد خالی است و مخزن تغییری نمی‌کند.
+متدهای فرمانی مانند \lr{placeOrder}، \lr{payOrder}
+و \lr{changeStock} تغییر وضعیت را در قرارداد خود اعلام می‌کنند.
+
+\subsection{انتزاع رویه‌ای (\lr{Procedural Abstraction})}
+عملیات‌های کلیدی قرارداد \lr{REQUIRES/MODIFIES/EFFECTS} دارند؛
+نمونه‌ها: \lr{Cart.addProduct}، \lr{Money.multiply}، \lr{PaymentGateway.requestPayment}
+و \lr{ProductFilter.matches}.
+بدنه متدها به عنوان \lr{Implementation} پشت این قراردادها پنهان است.
+
+\subsection{انتزاع داده (\lr{Data Abstraction}) و پنهان‌سازی اطلاعات}
+\begin{itemize}
+  \item \lr{Cart} یک \lr{ADT} با ناوردایی صریح است: مدل انتزاعی (نگاشت محصول به تعداد مثبت)،
+  نمایش داخلی (\lr{LinkedHashMap})، تابع انتزاع و ناوردایی نمایش در کامنت
+  \lr{RI}، و \lr{checkRep} پس از هر عملیات تغییردهنده.
+  \item خروجی‌های عمومی سرویس، وضعیت ذخیره‌شده را قابل تغییر نمی‌کنند.
+  \lr{Cart.snapshot} از اقلام و محصول‌های آن کپی مستقل می‌سازد و
+  \lr{User.addresses} و \lr{User.findAddressById} کپی آدرس را می‌دهند.
+  \lr{User.profileSnapshot} تأییدگر رمز را حذف می‌کند.
+  \lr{Order} تغییرناپذیر است و سرویس فقط پس از پردازش نتیجهٔ درگاه
+  نسخهٔ جدید را در مخزن جایگزین می‌کند.
+  \item جابه‌جایی قیود به سطح نوع: \lr{Quantity}، \lr{Rating} و \lr{Money}
+  مقدار نامعتبر را غیرقابل ساخت کرده‌اند؛ به این ترتیب \lr{Precondition}
+  در طول برنامه تکرار نمی‌شود.
+\end{itemize}
+
+\subsection{مدیریت خطا}
+خطاهای اختصاصی کسب‌وکار از \lr{ShopException} مشتق می‌شوند.
+خطاهای ورودی و پیش‌شرط با استثناهای استاندارد جاوا بیان می‌شوند و
+لایه \lr{CLI} آن‌ها را به پیام فارسی مناسب کاربر تبدیل می‌کند؛
+هیچ خطایی بی‌صدا بلعیده نمی‌شود و استثناهای خاص
+(\lr{DuplicateAccountException}، \lr{InsufficientStockException} و ...)
+دلیل دقیق خطا را می‌رسانند.
+
+\subsection{اصول \lr{KISS}، \lr{DRY} و \lr{YAGNI}}
+منطق‌های تکراریِ اصلی از هم جدا شده‌اند (برای مثال محاسبه مبلغ اقلام
+سبد و سفارش در دو نوع ارزشی مستقل، مطابق وظیفه هر نوع، انجام می‌شود)، پیاده‌سازی از ساده‌ترین راه ممکن استفاده می‌کند و
+قابلیت‌های فازهای بعدی (دیتابیس، همزمانی، \lr{REST}) پیش‌دستیانه اضافه نشده‌اند؛
+ساختار لایه‌ای و رابط‌های انتزاعی اما برای توسعه آتی آماده است.
+
+%======================================================================
+\section{ساختار پروژه و نحوه اجرا}\label{sec:run}
+
+پروژه با \lr{Maven} مدیریت می‌شود و در محیط \lr{IntelliJ IDEA}
+قابل بازکردن است (\lr{File $\rightarrow$ Open $\rightarrow$ pom.xml}).
+
+\subsection{پیش‌نیازها}
+\lr{JDK 21} لازم است؛ \lr{Maven 3.9+} برای دستورهای Maven توصیه می‌شود،
+اما اجرای مستقیم با اسکریپت‌ها بدون نصب Maven امکان‌پذیر است.
+
+\subsection{دستورات اجرا}
+\begin{latin}
+\begin{verbatim}
+bash scripts/run-app.sh
+bash scripts/run-tests.sh
+bash scripts/check-model-sync.sh
+java -jar dist/online-shop-1.0.0.jar
+# Optional, when Maven is installed:
+mvn compile
+mvn exec:java
+mvn package
+\end{verbatim}
+\end{latin}
+
+\subsection{حساب مدیر نمونه}
+برای آزمایش سناریوهای مدیریتی، حساب زیر به صورت داده اولیه ساخته می‌شود:
+\begin{latin}
+\begin{verbatim}
+Email: admin@shop.ir
+Password: admin123
+\end{verbatim}
+\end{latin}
+پنج محصول نمونه در سه دسته‌بندی «لپ‌تاپ»، «موبایل» و «هدفون» نیز
+در ابتدای برنامه بارگذاری می‌شوند.
+
+\subsection{نمونه خروجی اجرا}
+گام‌های نمونه از یک سناریوی کامل (ثبت‌نام، ورود، خرید تا پرداخت موفق و ثبت نظر)
+در ادامه آمده است:
+
+\begin{itemize}
+  \item کاربر جدید با ایمیل یا شماره موبایل معتبر ثبت‌نام کرده و وارد حساب می‌شود.
+  \item آدرس ارسال را در پروفایل ثبت می‌کند و محصول را به سبد اضافه می‌کند.
+  \item سیستم پس از بررسی فعال بودن محصولات و موجودی، سفارش را با مبلغ محاسبه‌شده ایجاد می‌کند.
+  \item درگاه شبیه‌سازی‌شده نتیجه پرداخت را برمی‌گرداند؛ پس از تطبیق مبلغ و تأیید، وضعیت سفارش به «پرداخت‌شده» تغییر می‌کند.
+  \item کاربر در پایان می‌تواند تاریخچه سفارش را ببیند و برای محصول خریداری‌شده نظر ثبت کند.
+\end{itemize}
+نسخه متنی نمونه تعامل کامل با رابط فرمان در فایل
+پوشه \lr{report} با نام «نمونه-اجرای-سناریوی-کامل.txt» همراه پروژه ارائه شده است.
+
+%======================================================================
+\section{آزمون‌های پذیرش و اجرا}
+برای بررسی ۳۶ داستان کاربری، ۳۶ سناریوی پذیرش در سطح سرویس/مدل به همراه ۲۵
+آزمون رگرسیون و تعامل واقعی با CLI تهیه شد؛ هر سناریو چند شرط را بررسی می‌کند.
+آزمون‌ها شامل اتمیک‌بودن موجودی، تصویر ثابت سفارش، پرداخت تکراری، نظر بدون امتیاز،
+بازیابی رمز با کد محرمانه، آدرس پیش‌فرض، جزئیات و تصاویر محصول، خروج در پایان ورودی
+و رد دسترسی مهمان و مشتری به مدیریت هستند.
+سه آزمون رگرسیون نیز کنترل مالکیت و نقش در سرویس‌ها، جلوگیری از تغییر
+وضعیت سفارش بدون نتیجهٔ تأییدشده و استقلال نسخه‌های برگشتی را بررسی می‌کنند.
+تمامی ۶۱ سناریو در محیط \lr{JDK 21} بدون کتابخانه آزمون بیرونی اجرا شدند.
+\lr{mvn clean package} نیز اکنون اجرای همین آزمون‌ها را در فاز \lr{test} انجام می‌دهد؛
+موفقیت ساخت به موفقیت آزمون‌ها وابسته است.
+برای بازاجرای آزمون‌ها از فرمان زیر در ریشه \lr{online-shop} استفاده شود:
+\begin{latin}
+\begin{verbatim}
+bash scripts/run-tests.sh
+\end{verbatim}
+\end{latin}
+نتیجه آزمایش: \lr{61 PASS, 0 FAIL}.
+\par
+
+
+\section{جمع‌بندی}
+در این بخش از پروژه، مدل دامنه فروشگاه آنلاین از متن
+داستان‌های کاربری بخش اول استخراج و به یک
+مدل شیءگرای کامل شامل موجودیت‌ها، اشیاء مقداری، روابط با تعدّد و
+رفتارهای دامنه تبدیل شد؛ سپس همین مدل در قالب یک برنامه \lr{Java/Maven} چهارلایه
+(\lr{Model}/\lr{Service}/\lr{CLI}/\lr{Main} با ذخیره‌سازی درون‌حافظه‌ای)
+پیاده‌سازی گردید.
+تطابق نام و امضای اجزای مدل و کد با تولید خودکار جداول کلاس‌ها
+از روی کد کامپایل‌شده و نمایش نام پارامترها بررسی شده؛
+جدول تعدّد نیز با جهت‌گذاری بدون ابهام و تفکیک ارجاع مستقیم از رابطه منطقی ارائه شده و
+پوشش کامل ۳۶ داستان کاربری در جدول نگاشت فعالیت‌ها مستند گردید.
+
+\end{document}

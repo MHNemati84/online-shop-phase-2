@@ -1,0 +1,2 @@
+Generated target/model-class-tables-generated.tex for 68 classes
+MODEL/CODE SYNC: PASS (all reflected fields and method signatures match)

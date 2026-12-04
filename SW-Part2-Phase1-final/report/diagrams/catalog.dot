@@ -1,0 +1,13 @@
+digraph DomainCatalog {
+  graph [rankdir=LR, bgcolor="white", pad="0.2", nodesep="0.28", ranksep="0.95", fontname="DejaVu Sans", fontsize=13];
+  node [shape=box, style="rounded,filled", fillcolor="#edf3fb", color="#456b94", fontcolor="#17324d", fontname="DejaVu Sans", fontsize=12, margin="0.13,0.09"];
+  edge [arrowsize=0.65, color="#456b94", fontcolor="#17324d", fontname="DejaVu Sans", fontsize=10];
+  User; Address; AddressDetails; Category; Product; ProductDetails; Review; StockChange;
+  User -> Address [label="0..*", color="#205c94"];
+  Address -> AddressDetails [label="1", color="#205c94"];
+  Category -> Product [label="0..*", style=dashed];
+  Product -> ProductDetails [label="1", color="#205c94"];
+  Product -> Review [label="0..*", style=dashed];
+  User -> Review [label="0..*", style=dashed];
+  Product -> StockChange [label="0..*", style=dashed];
+}

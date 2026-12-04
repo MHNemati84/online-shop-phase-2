@@ -1,0 +1,1425 @@
+% به صورت خودکار از روی کد کامپایل‌شده تولید شده است؛ ویرایش دستی ندارد.
+
+\section{لایه Model}
+
+\subsection{Address}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{Address}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize details} (فیلد) & \lr{private model.AddressDetails} \\ \hline
+\lr{\scriptsize id} (فیلد) & \lr{private model.AddressId} \\ \hline
+سازنده & \lr{\small\ttfamily public Address(id: model.AddressId, details: model.AddressDetails)} \\ \hline
+\lr{\scriptsize city} (متد) & \lr{\small\ttfamily public city() : String} \\ \hline
+\lr{\scriptsize country} (متد) & \lr{\small\ttfamily public country() : String} \\ \hline
+\lr{\scriptsize details} (متد) & \lr{\small\ttfamily public details() : model.AddressDetails} \\ \hline
+\lr{\scriptsize id} (متد) & \lr{\small\ttfamily public id() : model.AddressId} \\ \hline
+\lr{\scriptsize isDefaultAddress} (متد) & \lr{\small\ttfamily public isDefaultAddress() : boolean} \\ \hline
+\lr{\scriptsize markAsDefault} (متد) & \lr{\small\ttfamily public markAsDefault() : void} \\ \hline
+\lr{\scriptsize markAsNonDefault} (متد) & \lr{\small\ttfamily public markAsNonDefault() : void} \\ \hline
+\lr{\scriptsize phoneNumber} (متد) & \lr{\small\ttfamily public phoneNumber() : model.MobileNumber} \\ \hline
+\lr{\scriptsize postalCode} (متد) & \lr{\small\ttfamily public postalCode() : String} \\ \hline
+\lr{\scriptsize recipientName} (متد) & \lr{\small\ttfamily public recipientName() : String} \\ \hline
+\lr{\scriptsize streetAddress} (متد) & \lr{\small\ttfamily public streetAddress() : String} \\ \hline
+\lr{\scriptsize title} (متد) & \lr{\small\ttfamily public title() : String} \\ \hline
+\lr{\scriptsize updateDetails} (متد) & \lr{\small\ttfamily public updateDetails(newDetails: model.AddressDetails) : void} \\ \hline
+\end{longtable}
+
+\subsection{AddressDetails}
+
+\textbf{نوع:} record\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{AddressDetails}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize POSTAL\_CODE\_PATTERN} (ثابت) & \lr{private regex.Pattern} \\ \hline
+\lr{\scriptsize city} (فیلد) & \lr{private String} \\ \hline
+\lr{\scriptsize country} (فیلد) & \lr{private String} \\ \hline
+\lr{\scriptsize defaultAddress} (فیلد) & \lr{private boolean} \\ \hline
+\lr{\scriptsize phoneNumber} (فیلد) & \lr{private model.MobileNumber} \\ \hline
+\lr{\scriptsize postalCode} (فیلد) & \lr{private String} \\ \hline
+\lr{\scriptsize recipientName} (فیلد) & \lr{private String} \\ \hline
+\lr{\scriptsize streetAddress} (فیلد) & \lr{private String} \\ \hline
+\lr{\scriptsize title} (فیلد) & \lr{private String} \\ \hline
+سازنده & \lr{\small\ttfamily public AddressDetails(recipientName: String, phoneNumber: model.MobileNumber, country: String, city: String, streetAddress: String, postalCode: String, title: String, defaultAddress: boolean)} \\ \hline
+\lr{\scriptsize city} (متد) & \lr{\small\ttfamily public city() : String} \\ \hline
+\lr{\scriptsize country} (متد) & \lr{\small\ttfamily public country() : String} \\ \hline
+\lr{\scriptsize defaultAddress} (متد) & \lr{\small\ttfamily public defaultAddress() : boolean} \\ \hline
+\lr{\scriptsize equals} (متد) & \lr{\small\ttfamily public equals(o: Object) : boolean} \\ \hline
+\lr{\scriptsize hashCode} (متد) & \lr{\small\ttfamily public hashCode() : int} \\ \hline
+\lr{\scriptsize phoneNumber} (متد) & \lr{\small\ttfamily public phoneNumber() : model.MobileNumber} \\ \hline
+\lr{\scriptsize postalCode} (متد) & \lr{\small\ttfamily public postalCode() : String} \\ \hline
+\lr{\scriptsize recipientName} (متد) & \lr{\small\ttfamily public recipientName() : String} \\ \hline
+\lr{\scriptsize requireNonBlank} (متد ایستا) & \lr{\small\ttfamily private requireNonBlank(value: String, fieldName: String) : void} \\ \hline
+\lr{\scriptsize streetAddress} (متد) & \lr{\small\ttfamily public streetAddress() : String} \\ \hline
+\lr{\scriptsize title} (متد) & \lr{\small\ttfamily public title() : String} \\ \hline
+\lr{\scriptsize toString} (متد) & \lr{\small\ttfamily public toString() : String} \\ \hline
+\end{longtable}
+
+\subsection{AddressId}
+
+\textbf{نوع:} record\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{AddressId}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize value} (فیلد) & \lr{private String} \\ \hline
+سازنده & \lr{\small\ttfamily public AddressId(value: String)} \\ \hline
+\lr{\scriptsize equals} (متد) & \lr{\small\ttfamily public equals(o: Object) : boolean} \\ \hline
+\lr{\scriptsize hashCode} (متد) & \lr{\small\ttfamily public hashCode() : int} \\ \hline
+\lr{\scriptsize toString} (متد) & \lr{\small\ttfamily public toString() : String} \\ \hline
+\lr{\scriptsize value} (متد) & \lr{\small\ttfamily public value() : String} \\ \hline
+\end{longtable}
+
+\subsection{Cart}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{Cart}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize lines} (فیلد) & \lr{private Map<model.ProductId, model.CartLine>} \\ \hline
+\lr{\scriptsize ownerId} (فیلد) & \lr{private model.UserId} \\ \hline
+سازنده & \lr{\small\ttfamily public Cart(ownerId: model.UserId)} \\ \hline
+\lr{\scriptsize addProduct} (متد) & \lr{\small\ttfamily public addProduct(product: model.Product, quantity: model.Quantity) : void} \\ \hline
+\lr{\scriptsize changeQuantity} (متد) & \lr{\small\ttfamily public changeQuantity(productId: model.ProductId, newQuantity: model.Quantity) : void} \\ \hline
+\lr{\scriptsize checkRep} (متد) & \lr{\small\ttfamily private checkRep() : void} \\ \hline
+\lr{\scriptsize clear} (متد) & \lr{\small\ttfamily public clear() : void} \\ \hline
+\lr{\scriptsize isEmpty} (متد) & \lr{\small\ttfamily public isEmpty() : boolean} \\ \hline
+\lr{\scriptsize lineCount} (متد) & \lr{\small\ttfamily public lineCount() : int} \\ \hline
+\lr{\scriptsize lines} (متد) & \lr{\small\ttfamily public lines() : List<model.CartLine>} \\ \hline
+\lr{\scriptsize ownerId} (متد) & \lr{\small\ttfamily public ownerId() : model.UserId} \\ \hline
+\lr{\scriptsize quantityOf} (متد) & \lr{\small\ttfamily public quantityOf(productId: model.ProductId) : int} \\ \hline
+\lr{\scriptsize removeProduct} (متد) & \lr{\small\ttfamily public removeProduct(productId: model.ProductId) : void} \\ \hline
+\lr{\scriptsize retainQuantity} (متد) & \lr{\small\ttfamily public retainQuantity(productId: model.ProductId, remainingQuantity: model.Quantity) : void} \\ \hline
+\lr{\scriptsize snapshot} (متد) & \lr{\small\ttfamily public snapshot() : model.Cart} \\ \hline
+\lr{\scriptsize totalAmount} (متد) & \lr{\small\ttfamily public totalAmount() : model.Money} \\ \hline
+\end{longtable}
+
+\subsection{CartLine}
+
+\textbf{نوع:} record\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{CartLine}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize product} (فیلد) & \lr{private model.Product} \\ \hline
+\lr{\scriptsize quantity} (فیلد) & \lr{private model.Quantity} \\ \hline
+سازنده & \lr{\small\ttfamily public CartLine(product: model.Product, quantity: model.Quantity)} \\ \hline
+\lr{\scriptsize equals} (متد) & \lr{\small\ttfamily public equals(o: Object) : boolean} \\ \hline
+\lr{\scriptsize hashCode} (متد) & \lr{\small\ttfamily public hashCode() : int} \\ \hline
+\lr{\scriptsize lineTotal} (متد) & \lr{\small\ttfamily public lineTotal() : model.Money} \\ \hline
+\lr{\scriptsize product} (متد) & \lr{\small\ttfamily public product() : model.Product} \\ \hline
+\lr{\scriptsize quantity} (متد) & \lr{\small\ttfamily public quantity() : model.Quantity} \\ \hline
+\lr{\scriptsize toString} (متد) & \lr{\small\ttfamily public toString() : String} \\ \hline
+\end{longtable}
+
+\subsection{Category}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{Category}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize active} (فیلد) & \lr{private boolean} \\ \hline
+\lr{\scriptsize id} (فیلد) & \lr{private model.CategoryId} \\ \hline
+\lr{\scriptsize name} (فیلد) & \lr{private String} \\ \hline
+سازنده & \lr{\small\ttfamily public Category(id: model.CategoryId, name: String)} \\ \hline
+\lr{\scriptsize id} (متد) & \lr{\small\ttfamily public id() : model.CategoryId} \\ \hline
+\lr{\scriptsize isActive} (متد) & \lr{\small\ttfamily public isActive() : boolean} \\ \hline
+\lr{\scriptsize name} (متد) & \lr{\small\ttfamily public name() : String} \\ \hline
+\lr{\scriptsize rename} (متد) & \lr{\small\ttfamily public rename(newName: String) : void} \\ \hline
+\lr{\scriptsize snapshot} (متد) & \lr{\small\ttfamily public snapshot() : model.Category} \\ \hline
+\end{longtable}
+
+\subsection{CategoryId}
+
+\textbf{نوع:} record\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{CategoryId}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize value} (فیلد) & \lr{private String} \\ \hline
+سازنده & \lr{\small\ttfamily public CategoryId(value: String)} \\ \hline
+\lr{\scriptsize equals} (متد) & \lr{\small\ttfamily public equals(o: Object) : boolean} \\ \hline
+\lr{\scriptsize hashCode} (متد) & \lr{\small\ttfamily public hashCode() : int} \\ \hline
+\lr{\scriptsize toString} (متد) & \lr{\small\ttfamily public toString() : String} \\ \hline
+\lr{\scriptsize value} (متد) & \lr{\small\ttfamily public value() : String} \\ \hline
+\end{longtable}
+
+\subsection{EmailAddress}
+
+\textbf{نوع:} record\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{EmailAddress}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize EMAIL\_PATTERN} (ثابت) & \lr{private regex.Pattern} \\ \hline
+\lr{\scriptsize value} (فیلد) & \lr{private String} \\ \hline
+سازنده & \lr{\small\ttfamily public EmailAddress(value: String)} \\ \hline
+\lr{\scriptsize equals} (متد) & \lr{\small\ttfamily public equals(o: Object) : boolean} \\ \hline
+\lr{\scriptsize hashCode} (متد) & \lr{\small\ttfamily public hashCode() : int} \\ \hline
+\lr{\scriptsize toString} (متد) & \lr{\small\ttfamily public toString() : String} \\ \hline
+\lr{\scriptsize value} (متد) & \lr{\small\ttfamily public value() : String} \\ \hline
+\end{longtable}
+
+\subsection{MobileNumber}
+
+\textbf{نوع:} record\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{MobileNumber}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize MOBILE\_PATTERN} (ثابت) & \lr{private regex.Pattern} \\ \hline
+\lr{\scriptsize value} (فیلد) & \lr{private String} \\ \hline
+سازنده & \lr{\small\ttfamily public MobileNumber(value: String)} \\ \hline
+\lr{\scriptsize equals} (متد) & \lr{\small\ttfamily public equals(o: Object) : boolean} \\ \hline
+\lr{\scriptsize hashCode} (متد) & \lr{\small\ttfamily public hashCode() : int} \\ \hline
+\lr{\scriptsize toString} (متد) & \lr{\small\ttfamily public toString() : String} \\ \hline
+\lr{\scriptsize value} (متد) & \lr{\small\ttfamily public value() : String} \\ \hline
+\end{longtable}
+
+\subsection{Money}
+
+\textbf{نوع:} record\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{Money}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize amount} (فیلد) & \lr{private BigDecimal} \\ \hline
+سازنده & \lr{\small\ttfamily public Money(amount: BigDecimal)} \\ \hline
+\lr{\scriptsize add} (متد) & \lr{\small\ttfamily public add(other: model.Money) : model.Money} \\ \hline
+\lr{\scriptsize amount} (متد) & \lr{\small\ttfamily public amount() : BigDecimal} \\ \hline
+\lr{\scriptsize compareTo} (متد) & \lr{\small\ttfamily public compareTo(other: model.Money) : int} \\ \hline
+\lr{\scriptsize equals} (متد) & \lr{\small\ttfamily public equals(o: Object) : boolean} \\ \hline
+\lr{\scriptsize hashCode} (متد) & \lr{\small\ttfamily public hashCode() : int} \\ \hline
+\lr{\scriptsize isGreaterThan} (متد) & \lr{\small\ttfamily public isGreaterThan(other: model.Money) : boolean} \\ \hline
+\lr{\scriptsize isLessThan} (متد) & \lr{\small\ttfamily public isLessThan(other: model.Money) : boolean} \\ \hline
+\lr{\scriptsize multiply} (متد) & \lr{\small\ttfamily public multiply(factor: int) : model.Money} \\ \hline
+\lr{\scriptsize of} (متد ایستا) & \lr{\small\ttfamily public of(amountText: String) : model.Money} \\ \hline
+\lr{\scriptsize toString} (متد) & \lr{\small\ttfamily public toString() : String} \\ \hline
+\lr{\scriptsize zero} (متد ایستا) & \lr{\small\ttfamily public zero() : model.Money} \\ \hline
+\end{longtable}
+
+\subsection{Order}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{Order}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize createdAt} (فیلد) & \lr{private LocalDateTime} \\ \hline
+\lr{\scriptsize customerId} (فیلد) & \lr{private model.UserId} \\ \hline
+\lr{\scriptsize id} (فیلد) & \lr{private model.OrderId} \\ \hline
+\lr{\scriptsize orderLines} (فیلد) & \lr{private List<model.OrderLine>} \\ \hline
+\lr{\scriptsize shippingAddress} (فیلد) & \lr{private model.ShippingAddress} \\ \hline
+\lr{\scriptsize status} (فیلد) & \lr{private model.OrderStatus} \\ \hline
+\lr{\scriptsize totalAmount} (فیلد) & \lr{private model.Money} \\ \hline
+سازنده & \lr{\small\ttfamily private Order(source: model.Order, status: model.OrderStatus)} \\ \hline
+سازنده & \lr{\small\ttfamily public Order(id: model.OrderId, customerId: model.UserId, shippingAddress: model.ShippingAddress, orderLines: List<model.OrderLine>, totalAmount: model.Money, createdAt: LocalDateTime)} \\ \hline
+\lr{\scriptsize containsProduct} (متد) & \lr{\small\ttfamily public containsProduct(productId: model.ProductId) : boolean} \\ \hline
+\lr{\scriptsize createdAt} (متد) & \lr{\small\ttfamily public createdAt() : LocalDateTime} \\ \hline
+\lr{\scriptsize customerId} (متد) & \lr{\small\ttfamily public customerId() : model.UserId} \\ \hline
+\lr{\scriptsize id} (متد) & \lr{\small\ttfamily public id() : model.OrderId} \\ \hline
+\lr{\scriptsize isPayable} (متد) & \lr{\small\ttfamily public isPayable() : boolean} \\ \hline
+\lr{\scriptsize orderLines} (متد) & \lr{\small\ttfamily public orderLines() : List<model.OrderLine>} \\ \hline
+\lr{\scriptsize shippingAddress} (متد) & \lr{\small\ttfamily public shippingAddress() : model.ShippingAddress} \\ \hline
+\lr{\scriptsize status} (متد) & \lr{\small\ttfamily public status() : model.OrderStatus} \\ \hline
+\lr{\scriptsize totalAmount} (متد) & \lr{\small\ttfamily public totalAmount() : model.Money} \\ \hline
+\lr{\scriptsize withFailedPaymentStatus} (متد) & \lr{\small\ttfamily public withFailedPaymentStatus() : model.Order} \\ \hline
+\lr{\scriptsize withPaidStatus} (متد) & \lr{\small\ttfamily public withPaidStatus() : model.Order} \\ \hline
+\end{longtable}
+
+\subsection{OrderId}
+
+\textbf{نوع:} record\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{OrderId}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize value} (فیلد) & \lr{private String} \\ \hline
+سازنده & \lr{\small\ttfamily public OrderId(value: String)} \\ \hline
+\lr{\scriptsize equals} (متد) & \lr{\small\ttfamily public equals(o: Object) : boolean} \\ \hline
+\lr{\scriptsize hashCode} (متد) & \lr{\small\ttfamily public hashCode() : int} \\ \hline
+\lr{\scriptsize toString} (متد) & \lr{\small\ttfamily public toString() : String} \\ \hline
+\lr{\scriptsize value} (متد) & \lr{\small\ttfamily public value() : String} \\ \hline
+\end{longtable}
+
+\subsection{OrderLine}
+
+\textbf{نوع:} record\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{OrderLine}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize brand} (فیلد) & \lr{private String} \\ \hline
+\lr{\scriptsize productId} (فیلد) & \lr{private model.ProductId} \\ \hline
+\lr{\scriptsize productName} (فیلد) & \lr{private String} \\ \hline
+\lr{\scriptsize quantity} (فیلد) & \lr{private model.Quantity} \\ \hline
+\lr{\scriptsize unitPrice} (فیلد) & \lr{private model.Money} \\ \hline
+سازنده & \lr{\small\ttfamily public OrderLine(productId: model.ProductId, productName: String, brand: String, unitPrice: model.Money, quantity: model.Quantity)} \\ \hline
+\lr{\scriptsize brand} (متد) & \lr{\small\ttfamily public brand() : String} \\ \hline
+\lr{\scriptsize equals} (متد) & \lr{\small\ttfamily public equals(o: Object) : boolean} \\ \hline
+\lr{\scriptsize from} (متد ایستا) & \lr{\small\ttfamily public from(cartLine: model.CartLine) : model.OrderLine} \\ \hline
+\lr{\scriptsize hashCode} (متد) & \lr{\small\ttfamily public hashCode() : int} \\ \hline
+\lr{\scriptsize lineTotal} (متد) & \lr{\small\ttfamily public lineTotal() : model.Money} \\ \hline
+\lr{\scriptsize productId} (متد) & \lr{\small\ttfamily public productId() : model.ProductId} \\ \hline
+\lr{\scriptsize productName} (متد) & \lr{\small\ttfamily public productName() : String} \\ \hline
+\lr{\scriptsize quantity} (متد) & \lr{\small\ttfamily public quantity() : model.Quantity} \\ \hline
+\lr{\scriptsize toString} (متد) & \lr{\small\ttfamily public toString() : String} \\ \hline
+\lr{\scriptsize unitPrice} (متد) & \lr{\small\ttfamily public unitPrice() : model.Money} \\ \hline
+\end{longtable}
+
+\subsection{OrderStatus}
+
+\textbf{نوع:} enum\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{OrderStatus}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize AWAITING\_PAYMENT} (ثابت) & \lr{public model.OrderStatus} \\ \hline
+\lr{\scriptsize PAID} (ثابت) & \lr{public model.OrderStatus} \\ \hline
+\lr{\scriptsize PAYMENT\_FAILED} (ثابت) & \lr{public model.OrderStatus} \\ \hline
+\lr{\scriptsize displayName} (فیلد) & \lr{private String} \\ \hline
+سازنده & \lr{\small\ttfamily private OrderStatus(displayName: String)} \\ \hline
+\lr{\scriptsize displayName} (متد) & \lr{\small\ttfamily public displayName() : String} \\ \hline
+\lr{\scriptsize valueOf} (متد ایستا) & \lr{\small\ttfamily public valueOf(name: String) : model.OrderStatus} \\ \hline
+\lr{\scriptsize values} (متد ایستا) & \lr{\small\ttfamily public values() : model.OrderStatus[]} \\ \hline
+\end{longtable}
+
+\subsection{Password}
+
+\textbf{نوع:} record\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{Password}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize ALGORITHM} (ثابت) & \lr{private String} \\ \hline
+\lr{\scriptsize ITERATIONS} (ثابت) & \lr{private int} \\ \hline
+\lr{\scriptsize KEY\_LENGTH\_BITS} (ثابت) & \lr{private int} \\ \hline
+\lr{\scriptsize RANDOM} (ثابت) & \lr{private java.security.SecureRandom} \\ \hline
+\lr{\scriptsize SALT\_LENGTH} (ثابت) & \lr{private int} \\ \hline
+\lr{\scriptsize hashedValue} (فیلد) & \lr{private String} \\ \hline
+سازنده & \lr{\small\ttfamily public Password(hashedValue: String)} \\ \hline
+\lr{\scriptsize deriveKey} (متد ایستا) & \lr{\small\ttfamily private deriveKey(password: String, salt: byte[], iterations: int) : byte[]} \\ \hline
+\lr{\scriptsize equals} (متد) & \lr{\small\ttfamily public equals(o: Object) : boolean} \\ \hline
+\lr{\scriptsize fromPlainText} (متد ایستا) & \lr{\small\ttfamily public fromPlainText(plainText: String) : model.Password} \\ \hline
+\lr{\scriptsize hashCode} (متد) & \lr{\small\ttfamily public hashCode() : int} \\ \hline
+\lr{\scriptsize hashedValue} (متد) & \lr{\small\ttfamily public hashedValue() : String} \\ \hline
+\lr{\scriptsize matches} (متد) & \lr{\small\ttfamily public matches(plainText: String) : boolean} \\ \hline
+\lr{\scriptsize toString} (متد) & \lr{\small\ttfamily public toString() : String} \\ \hline
+\end{longtable}
+
+\subsection{Payment}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{Payment}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize amount} (فیلد) & \lr{private model.Money} \\ \hline
+\lr{\scriptsize createdAt} (فیلد) & \lr{private LocalDateTime} \\ \hline
+\lr{\scriptsize gatewayReference} (فیلد) & \lr{private String} \\ \hline
+\lr{\scriptsize id} (فیلد) & \lr{private model.PaymentId} \\ \hline
+\lr{\scriptsize orderId} (فیلد) & \lr{private model.OrderId} \\ \hline
+\lr{\scriptsize status} (فیلد) & \lr{private model.PaymentStatus} \\ \hline
+سازنده & \lr{\small\ttfamily public Payment(id: model.PaymentId, orderId: model.OrderId, amount: model.Money, gatewayReference: String, createdAt: LocalDateTime)} \\ \hline
+\lr{\scriptsize amount} (متد) & \lr{\small\ttfamily public amount() : model.Money} \\ \hline
+\lr{\scriptsize createdAt} (متد) & \lr{\small\ttfamily public createdAt() : LocalDateTime} \\ \hline
+\lr{\scriptsize gatewayReference} (متد) & \lr{\small\ttfamily public gatewayReference() : String} \\ \hline
+\lr{\scriptsize id} (متد) & \lr{\small\ttfamily public id() : model.PaymentId} \\ \hline
+\lr{\scriptsize markFailed} (متد) & \lr{\small\ttfamily public markFailed() : void} \\ \hline
+\lr{\scriptsize markSuccessful} (متد) & \lr{\small\ttfamily public markSuccessful() : void} \\ \hline
+\lr{\scriptsize orderId} (متد) & \lr{\small\ttfamily public orderId() : model.OrderId} \\ \hline
+\lr{\scriptsize snapshot} (متد) & \lr{\small\ttfamily public snapshot() : model.Payment} \\ \hline
+\lr{\scriptsize status} (متد) & \lr{\small\ttfamily public status() : model.PaymentStatus} \\ \hline
+\end{longtable}
+
+\subsection{PaymentId}
+
+\textbf{نوع:} record\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{PaymentId}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize value} (فیلد) & \lr{private String} \\ \hline
+سازنده & \lr{\small\ttfamily public PaymentId(value: String)} \\ \hline
+\lr{\scriptsize equals} (متد) & \lr{\small\ttfamily public equals(o: Object) : boolean} \\ \hline
+\lr{\scriptsize hashCode} (متد) & \lr{\small\ttfamily public hashCode() : int} \\ \hline
+\lr{\scriptsize toString} (متد) & \lr{\small\ttfamily public toString() : String} \\ \hline
+\lr{\scriptsize value} (متد) & \lr{\small\ttfamily public value() : String} \\ \hline
+\end{longtable}
+
+\subsection{PaymentStatus}
+
+\textbf{نوع:} enum\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{PaymentStatus}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize FAILED} (ثابت) & \lr{public model.PaymentStatus} \\ \hline
+\lr{\scriptsize SUCCESSFUL} (ثابت) & \lr{public model.PaymentStatus} \\ \hline
+\lr{\scriptsize displayName} (فیلد) & \lr{private String} \\ \hline
+سازنده & \lr{\small\ttfamily private PaymentStatus(displayName: String)} \\ \hline
+\lr{\scriptsize displayName} (متد) & \lr{\small\ttfamily public displayName() : String} \\ \hline
+\lr{\scriptsize valueOf} (متد ایستا) & \lr{\small\ttfamily public valueOf(name: String) : model.PaymentStatus} \\ \hline
+\lr{\scriptsize values} (متد ایستا) & \lr{\small\ttfamily public values() : model.PaymentStatus[]} \\ \hline
+\end{longtable}
+
+\subsection{Product}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{Product}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize active} (فیلد) & \lr{private boolean} \\ \hline
+\lr{\scriptsize createdAt} (فیلد) & \lr{private LocalDateTime} \\ \hline
+\lr{\scriptsize details} (فیلد) & \lr{private model.ProductDetails} \\ \hline
+\lr{\scriptsize id} (فیلد) & \lr{private model.ProductId} \\ \hline
+\lr{\scriptsize ratingCount} (فیلد) & \lr{private int} \\ \hline
+\lr{\scriptsize ratingSum} (فیلد) & \lr{private int} \\ \hline
+\lr{\scriptsize salesCount} (فیلد) & \lr{private int} \\ \hline
+\lr{\scriptsize stock} (فیلد) & \lr{private int} \\ \hline
+سازنده & \lr{\small\ttfamily public Product(id: model.ProductId, details: model.ProductDetails, initialStock: int, createdAt: LocalDateTime)} \\ \hline
+\lr{\scriptsize averageRating} (متد) & \lr{\small\ttfamily public averageRating() : double} \\ \hline
+\lr{\scriptsize brand} (متد) & \lr{\small\ttfamily public brand() : String} \\ \hline
+\lr{\scriptsize categoryId} (متد) & \lr{\small\ttfamily public categoryId() : model.CategoryId} \\ \hline
+\lr{\scriptsize changeStock} (متد) & \lr{\small\ttfamily public changeStock(quantityChange: int) : void} \\ \hline
+\lr{\scriptsize createdAt} (متد) & \lr{\small\ttfamily public createdAt() : LocalDateTime} \\ \hline
+\lr{\scriptsize deactivate} (متد) & \lr{\small\ttfamily public deactivate() : void} \\ \hline
+\lr{\scriptsize description} (متد) & \lr{\small\ttfamily public description() : String} \\ \hline
+\lr{\scriptsize details} (متد) & \lr{\small\ttfamily public details() : model.ProductDetails} \\ \hline
+\lr{\scriptsize fulfillSale} (متد) & \lr{\small\ttfamily public fulfillSale(quantity: model.Quantity) : void} \\ \hline
+\lr{\scriptsize hasSufficientStock} (متد) & \lr{\small\ttfamily public hasSufficientStock(quantity: model.Quantity) : boolean} \\ \hline
+\lr{\scriptsize id} (متد) & \lr{\small\ttfamily public id() : model.ProductId} \\ \hline
+\lr{\scriptsize imageUrls} (متد) & \lr{\small\ttfamily public imageUrls() : List<String>} \\ \hline
+\lr{\scriptsize isActive} (متد) & \lr{\small\ttfamily public isActive() : boolean} \\ \hline
+\lr{\scriptsize isPurchasable} (متد) & \lr{\small\ttfamily public isPurchasable() : boolean} \\ \hline
+\lr{\scriptsize name} (متد) & \lr{\small\ttfamily public name() : String} \\ \hline
+\lr{\scriptsize price} (متد) & \lr{\small\ttfamily public price() : model.Money} \\ \hline
+\lr{\scriptsize recordRating} (متد) & \lr{\small\ttfamily public recordRating(rating: model.Rating) : void} \\ \hline
+\lr{\scriptsize salesCount} (متد) & \lr{\small\ttfamily public salesCount() : int} \\ \hline
+\lr{\scriptsize snapshot} (متد) & \lr{\small\ttfamily public snapshot() : model.Product} \\ \hline
+\lr{\scriptsize stock} (متد) & \lr{\small\ttfamily public stock() : int} \\ \hline
+\lr{\scriptsize updateDetails} (متد) & \lr{\small\ttfamily public updateDetails(newDetails: model.ProductDetails) : void} \\ \hline
+\end{longtable}
+
+\subsection{ProductDetails}
+
+\textbf{نوع:} record\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{ProductDetails}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize brand} (فیلد) & \lr{private String} \\ \hline
+\lr{\scriptsize categoryId} (فیلد) & \lr{private model.CategoryId} \\ \hline
+\lr{\scriptsize description} (فیلد) & \lr{private String} \\ \hline
+\lr{\scriptsize imageUrls} (فیلد) & \lr{private List<String>} \\ \hline
+\lr{\scriptsize name} (فیلد) & \lr{private String} \\ \hline
+\lr{\scriptsize price} (فیلد) & \lr{private model.Money} \\ \hline
+سازنده & \lr{\small\ttfamily public ProductDetails(name: String, description: String, price: model.Money, categoryId: model.CategoryId, brand: String, imageUrls: List<String>)} \\ \hline
+\lr{\scriptsize brand} (متد) & \lr{\small\ttfamily public brand() : String} \\ \hline
+\lr{\scriptsize categoryId} (متد) & \lr{\small\ttfamily public categoryId() : model.CategoryId} \\ \hline
+\lr{\scriptsize description} (متد) & \lr{\small\ttfamily public description() : String} \\ \hline
+\lr{\scriptsize equals} (متد) & \lr{\small\ttfamily public equals(o: Object) : boolean} \\ \hline
+\lr{\scriptsize hashCode} (متد) & \lr{\small\ttfamily public hashCode() : int} \\ \hline
+\lr{\scriptsize imageUrls} (متد) & \lr{\small\ttfamily public imageUrls() : List<String>} \\ \hline
+\lr{\scriptsize name} (متد) & \lr{\small\ttfamily public name() : String} \\ \hline
+\lr{\scriptsize price} (متد) & \lr{\small\ttfamily public price() : model.Money} \\ \hline
+\lr{\scriptsize toString} (متد) & \lr{\small\ttfamily public toString() : String} \\ \hline
+\end{longtable}
+
+\subsection{ProductFilter}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{ProductFilter}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize brand} (فیلد) & \lr{private String} \\ \hline
+\lr{\scriptsize categoryId} (فیلد) & \lr{private model.CategoryId} \\ \hline
+\lr{\scriptsize inStockOnly} (فیلد) & \lr{private boolean} \\ \hline
+\lr{\scriptsize maxPrice} (فیلد) & \lr{private model.Money} \\ \hline
+\lr{\scriptsize minPrice} (فیلد) & \lr{private model.Money} \\ \hline
+\lr{\scriptsize minRating} (فیلد) & \lr{private model.Rating} \\ \hline
+سازنده & \lr{\small\ttfamily private ProductFilter(categoryId: model.CategoryId, minPrice: model.Money, maxPrice: model.Money, brand: String, minRating: model.Rating, inStockOnly: boolean)} \\ \hline
+\lr{\scriptsize brand} (متد) & \lr{\small\ttfamily public brand() : String} \\ \hline
+\lr{\scriptsize categoryId} (متد) & \lr{\small\ttfamily public categoryId() : model.CategoryId} \\ \hline
+\lr{\scriptsize equals} (متد) & \lr{\small\ttfamily public equals(other: Object) : boolean} \\ \hline
+\lr{\scriptsize hashCode} (متد) & \lr{\small\ttfamily public hashCode() : int} \\ \hline
+\lr{\scriptsize isInStockOnly} (متد) & \lr{\small\ttfamily public isInStockOnly() : boolean} \\ \hline
+\lr{\scriptsize matches} (متد) & \lr{\small\ttfamily public matches(product: model.Product) : boolean} \\ \hline
+\lr{\scriptsize maxPrice} (متد) & \lr{\small\ttfamily public maxPrice() : model.Money} \\ \hline
+\lr{\scriptsize minPrice} (متد) & \lr{\small\ttfamily public minPrice() : model.Money} \\ \hline
+\lr{\scriptsize minRating} (متد) & \lr{\small\ttfamily public minRating() : model.Rating} \\ \hline
+\lr{\scriptsize unfiltered} (متد ایستا) & \lr{\small\ttfamily public unfiltered() : model.ProductFilter} \\ \hline
+\lr{\scriptsize withBrand} (متد) & \lr{\small\ttfamily public withBrand(brand: String) : model.ProductFilter} \\ \hline
+\lr{\scriptsize withCategory} (متد) & \lr{\small\ttfamily public withCategory(categoryId: model.CategoryId) : model.ProductFilter} \\ \hline
+\lr{\scriptsize withInStockOnly} (متد) & \lr{\small\ttfamily public withInStockOnly() : model.ProductFilter} \\ \hline
+\lr{\scriptsize withMinimumRating} (متد) & \lr{\small\ttfamily public withMinimumRating(minRating: model.Rating) : model.ProductFilter} \\ \hline
+\lr{\scriptsize withPriceRange} (متد) & \lr{\small\ttfamily public withPriceRange(minPrice: model.Money, maxPrice: model.Money) : model.ProductFilter} \\ \hline
+\end{longtable}
+
+\subsection{ProductId}
+
+\textbf{نوع:} record\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{ProductId}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize value} (فیلد) & \lr{private String} \\ \hline
+سازنده & \lr{\small\ttfamily public ProductId(value: String)} \\ \hline
+\lr{\scriptsize equals} (متد) & \lr{\small\ttfamily public equals(o: Object) : boolean} \\ \hline
+\lr{\scriptsize hashCode} (متد) & \lr{\small\ttfamily public hashCode() : int} \\ \hline
+\lr{\scriptsize toString} (متد) & \lr{\small\ttfamily public toString() : String} \\ \hline
+\lr{\scriptsize value} (متد) & \lr{\small\ttfamily public value() : String} \\ \hline
+\end{longtable}
+
+\subsection{Quantity}
+
+\textbf{نوع:} record\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{Quantity}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize value} (فیلد) & \lr{private int} \\ \hline
+سازنده & \lr{\small\ttfamily public Quantity(value: int)} \\ \hline
+\lr{\scriptsize add} (متد) & \lr{\small\ttfamily public add(other: model.Quantity) : model.Quantity} \\ \hline
+\lr{\scriptsize equals} (متد) & \lr{\small\ttfamily public equals(o: Object) : boolean} \\ \hline
+\lr{\scriptsize hashCode} (متد) & \lr{\small\ttfamily public hashCode() : int} \\ \hline
+\lr{\scriptsize toString} (متد) & \lr{\small\ttfamily public toString() : String} \\ \hline
+\lr{\scriptsize value} (متد) & \lr{\small\ttfamily public value() : int} \\ \hline
+\end{longtable}
+
+\subsection{Rating}
+
+\textbf{نوع:} record\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{Rating}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize MAX\_RATING} (ثابت) & \lr{public int} \\ \hline
+\lr{\scriptsize MIN\_RATING} (ثابت) & \lr{public int} \\ \hline
+\lr{\scriptsize stars} (فیلد) & \lr{private int} \\ \hline
+سازنده & \lr{\small\ttfamily public Rating(stars: int)} \\ \hline
+\lr{\scriptsize equals} (متد) & \lr{\small\ttfamily public equals(o: Object) : boolean} \\ \hline
+\lr{\scriptsize hashCode} (متد) & \lr{\small\ttfamily public hashCode() : int} \\ \hline
+\lr{\scriptsize stars} (متد) & \lr{\small\ttfamily public stars() : int} \\ \hline
+\lr{\scriptsize toString} (متد) & \lr{\small\ttfamily public toString() : String} \\ \hline
+\end{longtable}
+
+\subsection{Review}
+
+\textbf{نوع:} record\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{Review}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize authorId} (فیلد) & \lr{private model.UserId} \\ \hline
+\lr{\scriptsize commentText} (فیلد) & \lr{private String} \\ \hline
+\lr{\scriptsize createdAt} (فیلد) & \lr{private LocalDateTime} \\ \hline
+\lr{\scriptsize id} (فیلد) & \lr{private model.ReviewId} \\ \hline
+\lr{\scriptsize productId} (فیلد) & \lr{private model.ProductId} \\ \hline
+\lr{\scriptsize rating} (فیلد) & \lr{private model.Rating} \\ \hline
+سازنده & \lr{\small\ttfamily public Review(id: model.ReviewId, authorId: model.UserId, productId: model.ProductId, rating: model.Rating, commentText: String, createdAt: LocalDateTime)} \\ \hline
+\lr{\scriptsize authorId} (متد) & \lr{\small\ttfamily public authorId() : model.UserId} \\ \hline
+\lr{\scriptsize commentText} (متد) & \lr{\small\ttfamily public commentText() : String} \\ \hline
+\lr{\scriptsize createdAt} (متد) & \lr{\small\ttfamily public createdAt() : LocalDateTime} \\ \hline
+\lr{\scriptsize equals} (متد) & \lr{\small\ttfamily public equals(o: Object) : boolean} \\ \hline
+\lr{\scriptsize hashCode} (متد) & \lr{\small\ttfamily public hashCode() : int} \\ \hline
+\lr{\scriptsize id} (متد) & \lr{\small\ttfamily public id() : model.ReviewId} \\ \hline
+\lr{\scriptsize productId} (متد) & \lr{\small\ttfamily public productId() : model.ProductId} \\ \hline
+\lr{\scriptsize rating} (متد) & \lr{\small\ttfamily public rating() : model.Rating} \\ \hline
+\lr{\scriptsize toString} (متد) & \lr{\small\ttfamily public toString() : String} \\ \hline
+\end{longtable}
+
+\subsection{ReviewId}
+
+\textbf{نوع:} record\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{ReviewId}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize value} (فیلد) & \lr{private String} \\ \hline
+سازنده & \lr{\small\ttfamily public ReviewId(value: String)} \\ \hline
+\lr{\scriptsize equals} (متد) & \lr{\small\ttfamily public equals(o: Object) : boolean} \\ \hline
+\lr{\scriptsize hashCode} (متد) & \lr{\small\ttfamily public hashCode() : int} \\ \hline
+\lr{\scriptsize toString} (متد) & \lr{\small\ttfamily public toString() : String} \\ \hline
+\lr{\scriptsize value} (متد) & \lr{\small\ttfamily public value() : String} \\ \hline
+\end{longtable}
+
+\subsection{ShippingAddress}
+
+\textbf{نوع:} record\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{ShippingAddress}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize city} (فیلد) & \lr{private String} \\ \hline
+\lr{\scriptsize country} (فیلد) & \lr{private String} \\ \hline
+\lr{\scriptsize phoneNumber} (فیلد) & \lr{private String} \\ \hline
+\lr{\scriptsize postalCode} (فیلد) & \lr{private String} \\ \hline
+\lr{\scriptsize recipientName} (فیلد) & \lr{private String} \\ \hline
+\lr{\scriptsize streetAddress} (فیلد) & \lr{private String} \\ \hline
+سازنده & \lr{\small\ttfamily public ShippingAddress(recipientName: String, phoneNumber: String, country: String, city: String, streetAddress: String, postalCode: String)} \\ \hline
+\lr{\scriptsize city} (متد) & \lr{\small\ttfamily public city() : String} \\ \hline
+\lr{\scriptsize country} (متد) & \lr{\small\ttfamily public country() : String} \\ \hline
+\lr{\scriptsize equals} (متد) & \lr{\small\ttfamily public equals(o: Object) : boolean} \\ \hline
+\lr{\scriptsize from} (متد ایستا) & \lr{\small\ttfamily public from(address: model.Address) : model.ShippingAddress} \\ \hline
+\lr{\scriptsize hashCode} (متد) & \lr{\small\ttfamily public hashCode() : int} \\ \hline
+\lr{\scriptsize phoneNumber} (متد) & \lr{\small\ttfamily public phoneNumber() : String} \\ \hline
+\lr{\scriptsize postalCode} (متد) & \lr{\small\ttfamily public postalCode() : String} \\ \hline
+\lr{\scriptsize recipientName} (متد) & \lr{\small\ttfamily public recipientName() : String} \\ \hline
+\lr{\scriptsize streetAddress} (متد) & \lr{\small\ttfamily public streetAddress() : String} \\ \hline
+\lr{\scriptsize toString} (متد) & \lr{\small\ttfamily public toString() : String} \\ \hline
+\end{longtable}
+
+\subsection{SortOption}
+
+\textbf{نوع:} enum\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{SortOption}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize CHEAPEST} (ثابت) & \lr{public model.SortOption} \\ \hline
+\lr{\scriptsize HIGHEST\_RATED} (ثابت) & \lr{public model.SortOption} \\ \hline
+\lr{\scriptsize MOST\_EXPENSIVE} (ثابت) & \lr{public model.SortOption} \\ \hline
+\lr{\scriptsize MOST\_POPULAR} (ثابت) & \lr{public model.SortOption} \\ \hline
+\lr{\scriptsize NEWEST} (ثابت) & \lr{public model.SortOption} \\ \hline
+\lr{\scriptsize displayName} (فیلد) & \lr{private String} \\ \hline
+سازنده & \lr{\small\ttfamily private SortOption(displayName: String)} \\ \hline
+\lr{\scriptsize displayName} (متد) & \lr{\small\ttfamily public displayName() : String} \\ \hline
+\lr{\scriptsize valueOf} (متد ایستا) & \lr{\small\ttfamily public valueOf(name: String) : model.SortOption} \\ \hline
+\lr{\scriptsize values} (متد ایستا) & \lr{\small\ttfamily public values() : model.SortOption[]} \\ \hline
+\end{longtable}
+
+\subsection{StockChange}
+
+\textbf{نوع:} record\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{StockChange}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize createdAt} (فیلد) & \lr{private LocalDateTime} \\ \hline
+\lr{\scriptsize id} (فیلد) & \lr{private model.StockChangeId} \\ \hline
+\lr{\scriptsize productId} (فیلد) & \lr{private model.ProductId} \\ \hline
+\lr{\scriptsize quantityChange} (فیلد) & \lr{private int} \\ \hline
+سازنده & \lr{\small\ttfamily public StockChange(id: model.StockChangeId, productId: model.ProductId, quantityChange: int, createdAt: LocalDateTime)} \\ \hline
+\lr{\scriptsize createdAt} (متد) & \lr{\small\ttfamily public createdAt() : LocalDateTime} \\ \hline
+\lr{\scriptsize equals} (متد) & \lr{\small\ttfamily public equals(o: Object) : boolean} \\ \hline
+\lr{\scriptsize hashCode} (متد) & \lr{\small\ttfamily public hashCode() : int} \\ \hline
+\lr{\scriptsize id} (متد) & \lr{\small\ttfamily public id() : model.StockChangeId} \\ \hline
+\lr{\scriptsize productId} (متد) & \lr{\small\ttfamily public productId() : model.ProductId} \\ \hline
+\lr{\scriptsize quantityChange} (متد) & \lr{\small\ttfamily public quantityChange() : int} \\ \hline
+\lr{\scriptsize toString} (متد) & \lr{\small\ttfamily public toString() : String} \\ \hline
+\end{longtable}
+
+\subsection{StockChangeId}
+
+\textbf{نوع:} record\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{StockChangeId}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize value} (فیلد) & \lr{private String} \\ \hline
+سازنده & \lr{\small\ttfamily public StockChangeId(value: String)} \\ \hline
+\lr{\scriptsize equals} (متد) & \lr{\small\ttfamily public equals(o: Object) : boolean} \\ \hline
+\lr{\scriptsize hashCode} (متد) & \lr{\small\ttfamily public hashCode() : int} \\ \hline
+\lr{\scriptsize toString} (متد) & \lr{\small\ttfamily public toString() : String} \\ \hline
+\lr{\scriptsize value} (متد) & \lr{\small\ttfamily public value() : String} \\ \hline
+\end{longtable}
+
+\subsection{User}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{User}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize addresses} (فیلد) & \lr{private List<model.Address>} \\ \hline
+\lr{\scriptsize email} (فیلد) & \lr{private model.EmailAddress} \\ \hline
+\lr{\scriptsize fullName} (فیلد) & \lr{private String} \\ \hline
+\lr{\scriptsize id} (فیلد) & \lr{private model.UserId} \\ \hline
+\lr{\scriptsize mobile} (فیلد) & \lr{private model.MobileNumber} \\ \hline
+\lr{\scriptsize password} (فیلد) & \lr{private model.Password} \\ \hline
+\lr{\scriptsize role} (فیلد) & \lr{private model.UserRole} \\ \hline
+سازنده & \lr{\small\ttfamily private User(source: model.User)} \\ \hline
+سازنده & \lr{\small\ttfamily public User(id: model.UserId, email: model.EmailAddress, mobile: model.MobileNumber, password: model.Password, fullName: String, role: model.UserRole)} \\ \hline
+\lr{\scriptsize addAddress} (متد) & \lr{\small\ttfamily public addAddress(address: model.Address) : void} \\ \hline
+\lr{\scriptsize addresses} (متد) & \lr{\small\ttfamily public addresses() : List<model.Address>} \\ \hline
+\lr{\scriptsize changePassword} (متد) & \lr{\small\ttfamily public changePassword(newPassword: model.Password) : void} \\ \hline
+\lr{\scriptsize copyWithDefaultFlag} (متد) & \lr{\small\ttfamily private copyWithDefaultFlag(details: model.AddressDetails, defaultFlag: boolean) : model.AddressDetails} \\ \hline
+\lr{\scriptsize email} (متد) & \lr{\small\ttfamily public email() : model.EmailAddress} \\ \hline
+\lr{\scriptsize findAddressById} (متد) & \lr{\small\ttfamily public findAddressById(addressId: model.AddressId) : Optional<model.Address>} \\ \hline
+\lr{\scriptsize findStoredAddressById} (متد) & \lr{\small\ttfamily private findStoredAddressById(addressId: model.AddressId) : Optional<model.Address>} \\ \hline
+\lr{\scriptsize fullName} (متد) & \lr{\small\ttfamily public fullName() : String} \\ \hline
+\lr{\scriptsize id} (متد) & \lr{\small\ttfamily public id() : model.UserId} \\ \hline
+\lr{\scriptsize mobile} (متد) & \lr{\small\ttfamily public mobile() : model.MobileNumber} \\ \hline
+\lr{\scriptsize passwordMatches} (متد) & \lr{\small\ttfamily public passwordMatches(plainText: String) : boolean} \\ \hline
+\lr{\scriptsize profileSnapshot} (متد) & \lr{\small\ttfamily public profileSnapshot() : model.User} \\ \hline
+\lr{\scriptsize removeAddress} (متد) & \lr{\small\ttfamily public removeAddress(addressId: model.AddressId) : void} \\ \hline
+\lr{\scriptsize role} (متد) & \lr{\small\ttfamily public role() : model.UserRole} \\ \hline
+\lr{\scriptsize updateAddress} (متد) & \lr{\small\ttfamily public updateAddress(addressId: model.AddressId, newDetails: model.AddressDetails) : void} \\ \hline
+\lr{\scriptsize updateProfile} (متد) & \lr{\small\ttfamily public updateProfile(newEmail: model.EmailAddress, newMobile: model.MobileNumber, newFullName: String) : void} \\ \hline
+\end{longtable}
+
+\subsection{UserId}
+
+\textbf{نوع:} record\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{UserId}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize value} (فیلد) & \lr{private String} \\ \hline
+سازنده & \lr{\small\ttfamily public UserId(value: String)} \\ \hline
+\lr{\scriptsize equals} (متد) & \lr{\small\ttfamily public equals(o: Object) : boolean} \\ \hline
+\lr{\scriptsize hashCode} (متد) & \lr{\small\ttfamily public hashCode() : int} \\ \hline
+\lr{\scriptsize toString} (متد) & \lr{\small\ttfamily public toString() : String} \\ \hline
+\lr{\scriptsize value} (متد) & \lr{\small\ttfamily public value() : String} \\ \hline
+\end{longtable}
+
+\subsection{UserRole}
+
+\textbf{نوع:} enum\quad \textbf{بسته:} \lr{ir.ac.aut.shop.model}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{UserRole}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize ADMIN} (ثابت) & \lr{public model.UserRole} \\ \hline
+\lr{\scriptsize CUSTOMER} (ثابت) & \lr{public model.UserRole} \\ \hline
+\lr{\scriptsize displayName} (فیلد) & \lr{private String} \\ \hline
+سازنده & \lr{\small\ttfamily private UserRole(displayName: String)} \\ \hline
+\lr{\scriptsize displayName} (متد) & \lr{\small\ttfamily public displayName() : String} \\ \hline
+\lr{\scriptsize valueOf} (متد ایستا) & \lr{\small\ttfamily public valueOf(name: String) : model.UserRole} \\ \hline
+\lr{\scriptsize values} (متد ایستا) & \lr{\small\ttfamily public values() : model.UserRole[]} \\ \hline
+\end{longtable}
+
+\section{لایه Service}
+
+\subsection{AuthService}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.service}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{AuthService}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize recoveryCodesByUserId} (فیلد) & \lr{private Map<model.UserId, model.Password>} \\ \hline
+\lr{\scriptsize userService} (فیلد) & \lr{private service.UserService} \\ \hline
+سازنده & \lr{\small\ttfamily public AuthService(userService: service.UserService)} \\ \hline
+\lr{\scriptsize createRecoveryCode} (متد) & \lr{\small\ttfamily public createRecoveryCode(userId: model.UserId, plainPassword: String) : String} \\ \hline
+\lr{\scriptsize currentUser} (متد) & \lr{\small\ttfamily public currentUser() : Optional<model.User>} \\ \hline
+\lr{\scriptsize login} (متد) & \lr{\small\ttfamily public login(identifier: String, plainPassword: String) : model.User} \\ \hline
+\lr{\scriptsize logout} (متد) & \lr{\small\ttfamily public logout() : void} \\ \hline
+\lr{\scriptsize requireAdmin} (متد) & \lr{\small\ttfamily package-private requireAdmin() : void} \\ \hline
+\lr{\scriptsize requireCurrentUser} (متد) & \lr{\small\ttfamily package-private requireCurrentUser(userId: model.UserId) : void} \\ \hline
+\lr{\scriptsize resetPassword} (متد) & \lr{\small\ttfamily public resetPassword(identifier: String, recoveryCode: String, newPlainTextPassword: String) : void} \\ \hline
+\end{longtable}
+
+\subsection{CartService}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.service}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{CartService}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize authService} (فیلد) & \lr{private service.AuthService} \\ \hline
+\lr{\scriptsize cartsByOwnerId} (فیلد) & \lr{private Map<model.UserId, model.Cart>} \\ \hline
+\lr{\scriptsize productService} (فیلد) & \lr{private service.ProductService} \\ \hline
+سازنده & \lr{\small\ttfamily public CartService(productService: service.ProductService, authService: service.AuthService)} \\ \hline
+\lr{\scriptsize addToCart} (متد) & \lr{\small\ttfamily public addToCart(ownerId: model.UserId, productId: model.ProductId, quantity: model.Quantity) : void} \\ \hline
+\lr{\scriptsize changeQuantity} (متد) & \lr{\small\ttfamily public changeQuantity(ownerId: model.UserId, productId: model.ProductId, newQuantity: model.Quantity) : void} \\ \hline
+\lr{\scriptsize clearCart} (متد) & \lr{\small\ttfamily public clearCart(ownerId: model.UserId) : void} \\ \hline
+\lr{\scriptsize removeProduct} (متد) & \lr{\small\ttfamily public removeProduct(ownerId: model.UserId, productId: model.ProductId) : void} \\ \hline
+\lr{\scriptsize removePurchasedItems} (متد) & \lr{\small\ttfamily package-private removePurchasedItems(ownerId: model.UserId, paidLines: List<model.OrderLine>) : void} \\ \hline
+\lr{\scriptsize requireCart} (متد) & \lr{\small\ttfamily private requireCart(ownerId: model.UserId) : model.Cart} \\ \hline
+\lr{\scriptsize viewCart} (متد) & \lr{\small\ttfamily public viewCart(ownerId: model.UserId) : model.Cart} \\ \hline
+\end{longtable}
+
+\subsection{CategoryService}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.service}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{CategoryService}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize authService} (فیلد) & \lr{private service.AuthService} \\ \hline
+\lr{\scriptsize categoriesById} (فیلد) & \lr{private Map<model.CategoryId, model.Category>} \\ \hline
+\lr{\scriptsize nextCategoryIdValue} (فیلد) & \lr{private long} \\ \hline
+سازنده & \lr{\small\ttfamily public CategoryService(authService: service.AuthService)} \\ \hline
+\lr{\scriptsize createCategory} (متد) & \lr{\small\ttfamily public createCategory(name: String) : model.Category} \\ \hline
+\lr{\scriptsize findCategory} (متد) & \lr{\small\ttfamily public findCategory(categoryId: model.CategoryId) : model.Category} \\ \hline
+\lr{\scriptsize listActiveCategories} (متد) & \lr{\small\ttfamily public listActiveCategories() : List<model.Category>} \\ \hline
+\end{longtable}
+
+\subsection{InventoryService}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.service}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{InventoryService}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize authService} (فیلد) & \lr{private service.AuthService} \\ \hline
+\lr{\scriptsize nextStockChangeIdValue} (فیلد) & \lr{private long} \\ \hline
+\lr{\scriptsize productService} (فیلد) & \lr{private service.ProductService} \\ \hline
+\lr{\scriptsize stockChanges} (فیلد) & \lr{private List<model.StockChange>} \\ \hline
+سازنده & \lr{\small\ttfamily public InventoryService(productService: service.ProductService, authService: service.AuthService)} \\ \hline
+\lr{\scriptsize changeStock} (متد) & \lr{\small\ttfamily public changeStock(productId: model.ProductId, quantityChange: int) : model.StockChange} \\ \hline
+\lr{\scriptsize stockChangesOf} (متد) & \lr{\small\ttfamily public stockChangesOf(productId: model.ProductId) : List<model.StockChange>} \\ \hline
+\lr{\scriptsize viewStock} (متد) & \lr{\small\ttfamily public viewStock(productId: model.ProductId) : int} \\ \hline
+\end{longtable}
+
+\subsection{OrderService}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.service}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{OrderService}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize authService} (فیلد) & \lr{private service.AuthService} \\ \hline
+\lr{\scriptsize cartService} (فیلد) & \lr{private service.CartService} \\ \hline
+\lr{\scriptsize nextOrderIdValue} (فیلد) & \lr{private long} \\ \hline
+\lr{\scriptsize ordersById} (فیلد) & \lr{private Map<model.OrderId, model.Order>} \\ \hline
+\lr{\scriptsize paymentService} (فیلد) & \lr{private service.PaymentService} \\ \hline
+\lr{\scriptsize productService} (فیلد) & \lr{private service.ProductService} \\ \hline
+\lr{\scriptsize userService} (فیلد) & \lr{private service.UserService} \\ \hline
+سازنده & \lr{\small\ttfamily public OrderService(userService: service.UserService, cartService: service.CartService, productService: service.ProductService, authService: service.AuthService, paymentGateway: service.PaymentGateway)} \\ \hline
+\lr{\scriptsize buildOrderLines} (متد) & \lr{\small\ttfamily private buildOrderLines(cart: model.Cart) : List<model.OrderLine>} \\ \hline
+\lr{\scriptsize ensureOrderIsFulfillable} (متد) & \lr{\small\ttfamily package-private ensureOrderIsFulfillable(orderId: model.OrderId) : void} \\ \hline
+\lr{\scriptsize finalAmountOf} (متد) & \lr{\small\ttfamily public finalAmountOf(orderId: model.OrderId) : model.Money} \\ \hline
+\lr{\scriptsize findOrder} (متد) & \lr{\small\ttfamily private findOrder(orderId: model.OrderId) : model.Order} \\ \hline
+\lr{\scriptsize fulfillLine} (متد) & \lr{\small\ttfamily private fulfillLine(line: model.OrderLine) : void} \\ \hline
+\lr{\scriptsize hasPurchased} (متد) & \lr{\small\ttfamily package-private hasPurchased(customerId: model.UserId, productId: model.ProductId) : boolean} \\ \hline
+\lr{\scriptsize listAllOrders} (متد) & \lr{\small\ttfamily public listAllOrders() : List<model.Order>} \\ \hline
+\lr{\scriptsize listOrdersByStatus} (متد) & \lr{\small\ttfamily public listOrdersByStatus(status: model.OrderStatus) : List<model.Order>} \\ \hline
+\lr{\scriptsize markOrderPaid} (متد) & \lr{\small\ttfamily package-private markOrderPaid(orderId: model.OrderId) : void} \\ \hline
+\lr{\scriptsize markOrderPaymentFailed} (متد) & \lr{\small\ttfamily package-private markOrderPaymentFailed(orderId: model.OrderId) : void} \\ \hline
+\lr{\scriptsize orderForCurrentUser} (متد) & \lr{\small\ttfamily package-private orderForCurrentUser(orderId: model.OrderId) : model.Order} \\ \hline
+\lr{\scriptsize ordersOf} (متد) & \lr{\small\ttfamily public ordersOf(customerId: model.UserId) : List<model.Order>} \\ \hline
+\lr{\scriptsize paymentService} (متد) & \lr{\small\ttfamily public paymentService() : service.PaymentService} \\ \hline
+\lr{\scriptsize placeOrder} (متد) & \lr{\small\ttfamily public placeOrder(customerId: model.UserId, shippingAddressId: model.AddressId) : model.Order} \\ \hline
+\lr{\scriptsize validateCartIsStillPurchasable} (متد) & \lr{\small\ttfamily private validateCartIsStillPurchasable(cart: model.Cart) : void} \\ \hline
+\lr{\scriptsize viewOrderDetails} (متد) & \lr{\small\ttfamily public viewOrderDetails(customerId: model.UserId, orderId: model.OrderId) : model.Order} \\ \hline
+\end{longtable}
+
+\subsection{PaymentGateway}
+
+\textbf{نوع:} رابط\quad \textbf{بسته:} \lr{ir.ac.aut.shop.service}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{PaymentGateway}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize requestPayment} (متد) & \lr{\small\ttfamily public requestPayment(orderId: model.OrderId, amount: model.Money) : service.PaymentOutcome} \\ \hline
+\end{longtable}
+
+\subsection{PaymentOutcome}
+
+\textbf{نوع:} record\quad \textbf{بسته:} \lr{ir.ac.aut.shop.service}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{PaymentOutcome}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize approved} (فیلد) & \lr{private boolean} \\ \hline
+\lr{\scriptsize paidAmount} (فیلد) & \lr{private model.Money} \\ \hline
+\lr{\scriptsize referenceNumber} (فیلد) & \lr{private String} \\ \hline
+سازنده & \lr{\small\ttfamily public PaymentOutcome(approved: boolean, paidAmount: model.Money, referenceNumber: String)} \\ \hline
+\lr{\scriptsize approved} (متد) & \lr{\small\ttfamily public approved() : boolean} \\ \hline
+\lr{\scriptsize equals} (متد) & \lr{\small\ttfamily public equals(o: Object) : boolean} \\ \hline
+\lr{\scriptsize hashCode} (متد) & \lr{\small\ttfamily public hashCode() : int} \\ \hline
+\lr{\scriptsize isSuccessful} (متد) & \lr{\small\ttfamily public isSuccessful() : boolean} \\ \hline
+\lr{\scriptsize paidAmount} (متد) & \lr{\small\ttfamily public paidAmount() : model.Money} \\ \hline
+\lr{\scriptsize referenceNumber} (متد) & \lr{\small\ttfamily public referenceNumber() : String} \\ \hline
+\lr{\scriptsize toString} (متد) & \lr{\small\ttfamily public toString() : String} \\ \hline
+\end{longtable}
+
+\subsection{PaymentService}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.service}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{PaymentService}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize nextPaymentIdValue} (فیلد) & \lr{private long} \\ \hline
+\lr{\scriptsize orderService} (فیلد) & \lr{private service.OrderService} \\ \hline
+\lr{\scriptsize paymentGateway} (فیلد) & \lr{private service.PaymentGateway} \\ \hline
+\lr{\scriptsize paymentsById} (فیلد) & \lr{private Map<model.PaymentId, model.Payment>} \\ \hline
+\lr{\scriptsize successfulPaymentIdsByReference} (فیلد) & \lr{private Map<String, model.PaymentId>} \\ \hline
+سازنده & \lr{\small\ttfamily package-private PaymentService(orderService: service.OrderService, paymentGateway: service.PaymentGateway)} \\ \hline
+\lr{\scriptsize confirmPayment} (متد) & \lr{\small\ttfamily private confirmPayment(payment: model.Payment, order: model.Order) : void} \\ \hline
+\lr{\scriptsize isConfirmedPayment} (متد) & \lr{\small\ttfamily private isConfirmedPayment(outcome: service.PaymentOutcome, order: model.Order) : boolean} \\ \hline
+\lr{\scriptsize payOrder} (متد) & \lr{\small\ttfamily public payOrder(orderId: model.OrderId) : model.Payment} \\ \hline
+\end{longtable}
+
+\subsection{ProductService}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.service}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{ProductService}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize MAX\_SEARCH\_LENGTH} (ثابت) & \lr{private int} \\ \hline
+\lr{\scriptsize authService} (فیلد) & \lr{private service.AuthService} \\ \hline
+\lr{\scriptsize categoryService} (فیلد) & \lr{private service.CategoryService} \\ \hline
+\lr{\scriptsize nextProductIdValue} (فیلد) & \lr{private long} \\ \hline
+\lr{\scriptsize productsById} (فیلد) & \lr{private Map<model.ProductId, model.Product>} \\ \hline
+سازنده & \lr{\small\ttfamily public ProductService(categoryService: service.CategoryService, authService: service.AuthService)} \\ \hline
+\lr{\scriptsize createProduct} (متد) & \lr{\small\ttfamily public createProduct(details: model.ProductDetails, initialStock: int) : model.Product} \\ \hline
+\lr{\scriptsize deactivateProduct} (متد) & \lr{\small\ttfamily public deactivateProduct(productId: model.ProductId) : void} \\ \hline
+\lr{\scriptsize filterProducts} (متد) & \lr{\small\ttfamily public filterProducts(filter: model.ProductFilter) : List<model.Product>} \\ \hline
+\lr{\scriptsize findProduct} (متد) & \lr{\small\ttfamily public findProduct(productId: model.ProductId) : model.Product} \\ \hline
+\lr{\scriptsize findStoredProduct} (متد) & \lr{\small\ttfamily package-private findStoredProduct(productId: model.ProductId) : model.Product} \\ \hline
+\lr{\scriptsize listActiveProducts} (متد) & \lr{\small\ttfamily public listActiveProducts() : List<model.Product>} \\ \hline
+\lr{\scriptsize listActiveProductsByCategory} (متد) & \lr{\small\ttfamily public listActiveProductsByCategory(categoryId: model.CategoryId) : List<model.Product>} \\ \hline
+\lr{\scriptsize searchProducts} (متد) & \lr{\small\ttfamily public searchProducts(searchPhrase: String) : List<model.Product>} \\ \hline
+\lr{\scriptsize sortProducts} (متد) & \lr{\small\ttfamily public sortProducts(products: List<model.Product>, sortOption: model.SortOption) : List<model.Product>} \\ \hline
+\lr{\scriptsize updateProduct} (متد) & \lr{\small\ttfamily public updateProduct(productId: model.ProductId, newDetails: model.ProductDetails) : void} \\ \hline
+\end{longtable}
+
+\subsection{ReviewService}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.service}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{ReviewService}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize MAX\_COMMENT\_LENGTH} (ثابت) & \lr{private int} \\ \hline
+\lr{\scriptsize nextReviewIdValue} (فیلد) & \lr{private long} \\ \hline
+\lr{\scriptsize orderService} (فیلد) & \lr{private service.OrderService} \\ \hline
+\lr{\scriptsize productService} (فیلد) & \lr{private service.ProductService} \\ \hline
+\lr{\scriptsize reviewsById} (فیلد) & \lr{private Map<model.ReviewId, model.Review>} \\ \hline
+\lr{\scriptsize userService} (فیلد) & \lr{private service.UserService} \\ \hline
+سازنده & \lr{\small\ttfamily public ReviewService(userService: service.UserService, productService: service.ProductService, orderService: service.OrderService)} \\ \hline
+\lr{\scriptsize addRating} (متد) & \lr{\small\ttfamily public addRating(authorId: model.UserId, productId: model.ProductId, rating: model.Rating) : void} \\ \hline
+\lr{\scriptsize addReview} (متد) & \lr{\small\ttfamily public addReview(authorId: model.UserId, productId: model.ProductId, rating: model.Rating, commentText: String) : model.Review} \\ \hline
+\lr{\scriptsize maskedDisplayName} (متد) & \lr{\small\ttfamily public maskedDisplayName(authorId: model.UserId) : String} \\ \hline
+\lr{\scriptsize requirePurchasedProduct} (متد) & \lr{\small\ttfamily private requirePurchasedProduct(authorId: model.UserId, productId: model.ProductId) : void} \\ \hline
+\lr{\scriptsize reviewsOf} (متد) & \lr{\small\ttfamily public reviewsOf(productId: model.ProductId) : List<model.Review>} \\ \hline
+\end{longtable}
+
+\subsection{SimulatedPaymentGateway}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.service}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{SimulatedPaymentGateway}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize approvalSource} (فیلد) & \lr{private function.BooleanSupplier} \\ \hline
+سازنده & \lr{\small\ttfamily public SimulatedPaymentGateway(approvalSource: function.BooleanSupplier)} \\ \hline
+\lr{\scriptsize requestPayment} (متد) & \lr{\small\ttfamily public requestPayment(orderId: model.OrderId, amount: model.Money) : service.PaymentOutcome} \\ \hline
+\end{longtable}
+
+\subsection{UserService}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.service}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{UserService}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize currentUserId} (فیلد) & \lr{private model.UserId} \\ \hline
+\lr{\scriptsize nextAddressIdValue} (فیلد) & \lr{private long} \\ \hline
+\lr{\scriptsize nextUserIdValue} (فیلد) & \lr{private long} \\ \hline
+\lr{\scriptsize userIdsByIdentifier} (فیلد) & \lr{private Map<String, model.UserId>} \\ \hline
+\lr{\scriptsize usersById} (فیلد) & \lr{private Map<model.UserId, model.User>} \\ \hline
+سازنده & \lr{\small\ttfamily public UserService()} \\ \hline
+سازنده & \lr{\small\ttfamily public UserService(email: model.EmailAddress, mobile: model.MobileNumber, password: model.Password, fullName: String)} \\ \hline
+\lr{\scriptsize addAddress} (متد) & \lr{\small\ttfamily public addAddress(userId: model.UserId, details: model.AddressDetails) : model.Address} \\ \hline
+\lr{\scriptsize addressOf} (متد) & \lr{\small\ttfamily public addressOf(userId: model.UserId, addressId: model.AddressId) : model.Address} \\ \hline
+\lr{\scriptsize changePassword} (متد) & \lr{\small\ttfamily public changePassword(userId: model.UserId, newPassword: model.Password) : void} \\ \hline
+\lr{\scriptsize currentUserId} (متد) & \lr{\small\ttfamily package-private currentUserId() : model.UserId} \\ \hline
+\lr{\scriptsize ensureIdentifierIsAvailableFor} (متد) & \lr{\small\ttfamily private ensureIdentifierIsAvailableFor(identifier: String, currentUserId: model.UserId) : void} \\ \hline
+\lr{\scriptsize ensureIdentifierIsNew} (متد) & \lr{\small\ttfamily private ensureIdentifierIsNew(identifier: String) : void} \\ \hline
+\lr{\scriptsize findUser} (متد) & \lr{\small\ttfamily package-private findUser(userId: model.UserId) : Optional<model.User>} \\ \hline
+\lr{\scriptsize register} (متد) & \lr{\small\ttfamily public register(email: model.EmailAddress, mobile: model.MobileNumber, password: model.Password, fullName: String, role: model.UserRole) : model.User} \\ \hline
+\lr{\scriptsize registerAccount} (متد) & \lr{\small\ttfamily private registerAccount(email: model.EmailAddress, mobile: model.MobileNumber, password: model.Password, fullName: String, role: model.UserRole) : model.User} \\ \hline
+\lr{\scriptsize removeAddress} (متد) & \lr{\small\ttfamily public removeAddress(userId: model.UserId, addressId: model.AddressId) : void} \\ \hline
+\lr{\scriptsize requireCurrentUser} (متد) & \lr{\small\ttfamily package-private requireCurrentUser(userId: model.UserId) : void} \\ \hline
+\lr{\scriptsize requireUser} (متد) & \lr{\small\ttfamily package-private requireUser(userId: model.UserId) : model.User} \\ \hline
+\lr{\scriptsize setCurrentUserId} (متد) & \lr{\small\ttfamily package-private setCurrentUserId(userId: model.UserId) : void} \\ \hline
+\lr{\scriptsize updateAddress} (متد) & \lr{\small\ttfamily public updateAddress(userId: model.UserId, addressId: model.AddressId, newDetails: model.AddressDetails) : void} \\ \hline
+\lr{\scriptsize updateProfile} (متد) & \lr{\small\ttfamily public updateProfile(userId: model.UserId, newEmail: model.EmailAddress, newMobile: model.MobileNumber, newFullName: String) : void} \\ \hline
+\lr{\scriptsize userByIdentifier} (متد) & \lr{\small\ttfamily package-private userByIdentifier(identifier: String) : model.User} \\ \hline
+\lr{\scriptsize viewProfile} (متد) & \lr{\small\ttfamily public viewProfile(userId: model.UserId) : model.User} \\ \hline
+\end{longtable}
+
+\subsection{AccountNotFoundException}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.service.exception}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{AccountNotFoundException}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+سازنده & \lr{\small\ttfamily public AccountNotFoundException(message: String)} \\ \hline
+\end{longtable}
+
+\subsection{AddressNotFoundException}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.service.exception}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{AddressNotFoundException}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+سازنده & \lr{\small\ttfamily public AddressNotFoundException(message: String)} \\ \hline
+\end{longtable}
+
+\subsection{CategoryNotFoundException}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.service.exception}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{CategoryNotFoundException}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+سازنده & \lr{\small\ttfamily public CategoryNotFoundException(message: String)} \\ \hline
+\end{longtable}
+
+\subsection{DuplicateAccountException}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.service.exception}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{DuplicateAccountException}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+سازنده & \lr{\small\ttfamily public DuplicateAccountException(message: String)} \\ \hline
+\end{longtable}
+
+\subsection{EmptyCartException}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.service.exception}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{EmptyCartException}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+سازنده & \lr{\small\ttfamily public EmptyCartException(message: String)} \\ \hline
+\end{longtable}
+
+\subsection{InsufficientStockException}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.service.exception}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{InsufficientStockException}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+سازنده & \lr{\small\ttfamily public InsufficientStockException(message: String)} \\ \hline
+\end{longtable}
+
+\subsection{InvalidCredentialsException}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.service.exception}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{InvalidCredentialsException}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+سازنده & \lr{\small\ttfamily public InvalidCredentialsException(message: String)} \\ \hline
+\end{longtable}
+
+\subsection{OrderNotFoundException}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.service.exception}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{OrderNotFoundException}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+سازنده & \lr{\small\ttfamily public OrderNotFoundException(message: String)} \\ \hline
+\end{longtable}
+
+\subsection{PaymentNotAllowedException}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.service.exception}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{PaymentNotAllowedException}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+سازنده & \lr{\small\ttfamily public PaymentNotAllowedException(message: String)} \\ \hline
+\end{longtable}
+
+\subsection{ProductNotFoundException}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.service.exception}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{ProductNotFoundException}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+سازنده & \lr{\small\ttfamily public ProductNotFoundException(message: String)} \\ \hline
+\end{longtable}
+
+\subsection{ReviewNotAllowedException}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.service.exception}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{ReviewNotAllowedException}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+سازنده & \lr{\small\ttfamily public ReviewNotAllowedException(message: String)} \\ \hline
+\end{longtable}
+
+\subsection{ShopException}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.service.exception}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{ShopException}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+سازنده & \lr{\small\ttfamily public ShopException(message: String)} \\ \hline
+\end{longtable}
+
+\section{لایه CLI}
+
+\subsection{AdminMenu}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.cli}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{AdminMenu}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize authService} (فیلد) & \lr{private service.AuthService} \\ \hline
+\lr{\scriptsize categoryService} (فیلد) & \lr{private service.CategoryService} \\ \hline
+\lr{\scriptsize inventoryService} (فیلد) & \lr{private service.InventoryService} \\ \hline
+\lr{\scriptsize io} (فیلد) & \lr{private cli.ConsoleIo} \\ \hline
+\lr{\scriptsize orderService} (فیلد) & \lr{private service.OrderService} \\ \hline
+\lr{\scriptsize productService} (فیلد) & \lr{private service.ProductService} \\ \hline
+سازنده & \lr{\small\ttfamily public AdminMenu(io: cli.ConsoleIo, authService: service.AuthService, categoryService: service.CategoryService, productService: service.ProductService, orderService: service.OrderService, inventoryService: service.InventoryService)} \\ \hline
+\lr{\scriptsize changeStock} (متد) & \lr{\small\ttfamily private changeStock() : void} \\ \hline
+\lr{\scriptsize createCategory} (متد) & \lr{\small\ttfamily private createCategory() : void} \\ \hline
+\lr{\scriptsize createProduct} (متد) & \lr{\small\ttfamily private createProduct() : void} \\ \hline
+\lr{\scriptsize deactivateProduct} (متد) & \lr{\small\ttfamily private deactivateProduct() : void} \\ \hline
+\lr{\scriptsize listAllOrders} (متد) & \lr{\small\ttfamily private listAllOrders() : void} \\ \hline
+\lr{\scriptsize readProductDetails} (متد) & \lr{\small\ttfamily private readProductDetails(currentDetails: model.ProductDetails) : model.ProductDetails} \\ \hline
+\lr{\scriptsize selectOrdersByStatus} (متد) & \lr{\small\ttfamily private selectOrdersByStatus() : List<model.Order>} \\ \hline
+\lr{\scriptsize show} (متد) & \lr{\small\ttfamily public show() : void} \\ \hline
+\lr{\scriptsize updateProduct} (متد) & \lr{\small\ttfamily private updateProduct() : void} \\ \hline
+\lr{\scriptsize viewStock} (متد) & \lr{\small\ttfamily private viewStock() : void} \\ \hline
+\end{longtable}
+
+\subsection{AuthMenu}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.cli}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{AuthMenu}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize authService} (فیلد) & \lr{private service.AuthService} \\ \hline
+\lr{\scriptsize io} (فیلد) & \lr{private cli.ConsoleIo} \\ \hline
+\lr{\scriptsize userService} (فیلد) & \lr{private service.UserService} \\ \hline
+سازنده & \lr{\small\ttfamily public AuthMenu(io: cli.ConsoleIo, authService: service.AuthService, userService: service.UserService)} \\ \hline
+\lr{\scriptsize login} (متد) & \lr{\small\ttfamily private login() : model.User} \\ \hline
+\lr{\scriptsize register} (متد) & \lr{\small\ttfamily private register() : void} \\ \hline
+\lr{\scriptsize resetPassword} (متد) & \lr{\small\ttfamily private resetPassword() : void} \\ \hline
+\lr{\scriptsize showGuestMenu} (متد) & \lr{\small\ttfamily public showGuestMenu() : model.User} \\ \hline
+\end{longtable}
+
+\subsection{CartMenu}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.cli}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{CartMenu}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize cartService} (فیلد) & \lr{private service.CartService} \\ \hline
+\lr{\scriptsize io} (فیلد) & \lr{private cli.ConsoleIo} \\ \hline
+سازنده & \lr{\small\ttfamily public CartMenu(io: cli.ConsoleIo, cartService: service.CartService)} \\ \hline
+\lr{\scriptsize addToCart} (متد) & \lr{\small\ttfamily private addToCart(customerId: model.UserId) : void} \\ \hline
+\lr{\scriptsize changeQuantity} (متد) & \lr{\small\ttfamily private changeQuantity(customerId: model.UserId) : void} \\ \hline
+\lr{\scriptsize clearCart} (متد) & \lr{\small\ttfamily private clearCart(customerId: model.UserId) : void} \\ \hline
+\lr{\scriptsize removeProduct} (متد) & \lr{\small\ttfamily private removeProduct(customerId: model.UserId) : void} \\ \hline
+\lr{\scriptsize show} (متد) & \lr{\small\ttfamily public show(customerId: model.UserId) : void} \\ \hline
+\lr{\scriptsize viewCart} (متد) & \lr{\small\ttfamily private viewCart(customerId: model.UserId) : void} \\ \hline
+\end{longtable}
+
+\subsection{CatalogMenu}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.cli}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{CatalogMenu}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize categoryService} (فیلد) & \lr{private service.CategoryService} \\ \hline
+\lr{\scriptsize io} (فیلد) & \lr{private cli.ConsoleIo} \\ \hline
+\lr{\scriptsize productService} (فیلد) & \lr{private service.ProductService} \\ \hline
+\lr{\scriptsize reviewService} (فیلد) & \lr{private service.ReviewService} \\ \hline
+سازنده & \lr{\small\ttfamily public CatalogMenu(io: cli.ConsoleIo, categoryService: service.CategoryService, productService: service.ProductService, reviewService: service.ReviewService)} \\ \hline
+\lr{\scriptsize filterProducts} (متد) & \lr{\small\ttfamily private filterProducts() : void} \\ \hline
+\lr{\scriptsize listCategories} (متد) & \lr{\small\ttfamily private listCategories() : void} \\ \hline
+\lr{\scriptsize listProductsByCategory} (متد) & \lr{\small\ttfamily private listProductsByCategory() : void} \\ \hline
+\lr{\scriptsize printProductReviews} (متد) & \lr{\small\ttfamily private printProductReviews(productId: model.ProductId) : void} \\ \hline
+\lr{\scriptsize printProductTable} (متد) & \lr{\small\ttfamily private printProductTable(products: List<model.Product>) : void} \\ \hline
+\lr{\scriptsize readSortOption} (متد) & \lr{\small\ttfamily private readSortOption() : model.SortOption} \\ \hline
+\lr{\scriptsize searchProducts} (متد) & \lr{\small\ttfamily private searchProducts() : void} \\ \hline
+\lr{\scriptsize shorten} (متد) & \lr{\small\ttfamily private shorten(text: String, maxLength: int) : String} \\ \hline
+\lr{\scriptsize show} (متد) & \lr{\small\ttfamily public show() : void} \\ \hline
+\lr{\scriptsize sortProducts} (متد) & \lr{\small\ttfamily private sortProducts() : void} \\ \hline
+\lr{\scriptsize viewProductDetails} (متد) & \lr{\small\ttfamily private viewProductDetails() : void} \\ \hline
+\end{longtable}
+
+\subsection{CheckoutMenu}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.cli}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{CheckoutMenu}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize io} (فیلد) & \lr{private cli.ConsoleIo} \\ \hline
+\lr{\scriptsize orderService} (فیلد) & \lr{private service.OrderService} \\ \hline
+\lr{\scriptsize paymentService} (فیلد) & \lr{private service.PaymentService} \\ \hline
+\lr{\scriptsize userService} (فیلد) & \lr{private service.UserService} \\ \hline
+سازنده & \lr{\small\ttfamily public CheckoutMenu(io: cli.ConsoleIo, userService: service.UserService, orderService: service.OrderService, paymentService: service.PaymentService)} \\ \hline
+\lr{\scriptsize payOrder} (متد) & \lr{\small\ttfamily private payOrder(orderId: model.OrderId) : void} \\ \hline
+\lr{\scriptsize payPendingOrder} (متد) & \lr{\small\ttfamily private payPendingOrder(user: model.User) : void} \\ \hline
+\lr{\scriptsize printPaymentResult} (متد) & \lr{\small\ttfamily private printPaymentResult(payment: model.Payment) : void} \\ \hline
+\lr{\scriptsize selectShippingAddress} (متد) & \lr{\small\ttfamily private selectShippingAddress(user: model.User) : model.Address} \\ \hline
+\lr{\scriptsize show} (متد) & \lr{\small\ttfamily public show(user: model.User) : void} \\ \hline
+\lr{\scriptsize startCheckout} (متد) & \lr{\small\ttfamily private startCheckout(user: model.User) : void} \\ \hline
+\end{longtable}
+
+\subsection{ConsoleIo}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.cli}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{ConsoleIo}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize out} (فیلد) & \lr{private java.io.PrintStream} \\ \hline
+\lr{\scriptsize scanner} (فیلد) & \lr{private Scanner} \\ \hline
+سازنده & \lr{\small\ttfamily public ConsoleIo()} \\ \hline
+\lr{\scriptsize confirm} (متد) & \lr{\small\ttfamily public confirm(question: String) : boolean} \\ \hline
+\lr{\scriptsize isInteger} (متد) & \lr{\small\ttfamily private isInteger(input: String) : boolean} \\ \hline
+\lr{\scriptsize isNo} (متد) & \lr{\small\ttfamily private isNo(input: String) : boolean} \\ \hline
+\lr{\scriptsize isYes} (متد) & \lr{\small\ttfamily private isYes(input: String) : boolean} \\ \hline
+\lr{\scriptsize printError} (متد) & \lr{\small\ttfamily public printError(message: String) : void} \\ \hline
+\lr{\scriptsize printLine} (متد) & \lr{\small\ttfamily public printLine(text: String) : void} \\ \hline
+\lr{\scriptsize printSeparator} (متد) & \lr{\small\ttfamily public printSeparator() : void} \\ \hline
+\lr{\scriptsize readInt} (متد) & \lr{\small\ttfamily public readInt(prompt: String) : int} \\ \hline
+\lr{\scriptsize readLine} (متد) & \lr{\small\ttfamily public readLine(prompt: String) : String} \\ \hline
+\lr{\scriptsize readNonEmptyLine} (متد) & \lr{\small\ttfamily public readNonEmptyLine(prompt: String) : String} \\ \hline
+\lr{\scriptsize readPositiveInt} (متد) & \lr{\small\ttfamily public readPositiveInt(prompt: String) : int} \\ \hline
+\end{longtable}
+
+\subsection{OnlineShopCli}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.cli}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{OnlineShopCli}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize adminMenu} (فیلد) & \lr{private cli.AdminMenu} \\ \hline
+\lr{\scriptsize authMenu} (فیلد) & \lr{private cli.AuthMenu} \\ \hline
+\lr{\scriptsize authService} (فیلد) & \lr{private service.AuthService} \\ \hline
+\lr{\scriptsize cartMenu} (فیلد) & \lr{private cli.CartMenu} \\ \hline
+\lr{\scriptsize catalogMenu} (فیلد) & \lr{private cli.CatalogMenu} \\ \hline
+\lr{\scriptsize checkoutMenu} (فیلد) & \lr{private cli.CheckoutMenu} \\ \hline
+\lr{\scriptsize io} (فیلد) & \lr{private cli.ConsoleIo} \\ \hline
+\lr{\scriptsize ordersMenu} (فیلد) & \lr{private cli.OrdersMenu} \\ \hline
+\lr{\scriptsize profileMenu} (فیلد) & \lr{private cli.ProfileMenu} \\ \hline
+\lr{\scriptsize reviewMenu} (فیلد) & \lr{private cli.ReviewMenu} \\ \hline
+سازنده & \lr{\small\ttfamily public OnlineShopCli(io: cli.ConsoleIo, authService: service.AuthService, authMenu: cli.AuthMenu, profileMenu: cli.ProfileMenu, catalogMenu: cli.CatalogMenu, cartMenu: cli.CartMenu, checkoutMenu: cli.CheckoutMenu, ordersMenu: cli.OrdersMenu, reviewMenu: cli.ReviewMenu, adminMenu: cli.AdminMenu)} \\ \hline
+\lr{\scriptsize run} (متد) & \lr{\small\ttfamily public run() : void} \\ \hline
+\lr{\scriptsize showMemberMenu} (متد) & \lr{\small\ttfamily private showMemberMenu(user: model.User) : model.User} \\ \hline
+\end{longtable}
+
+\subsection{OrdersMenu}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.cli}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{OrdersMenu}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize io} (فیلد) & \lr{private cli.ConsoleIo} \\ \hline
+\lr{\scriptsize orderService} (فیلد) & \lr{private service.OrderService} \\ \hline
+سازنده & \lr{\small\ttfamily public OrdersMenu(io: cli.ConsoleIo, orderService: service.OrderService)} \\ \hline
+\lr{\scriptsize listOrders} (متد) & \lr{\small\ttfamily private listOrders(user: model.User) : void} \\ \hline
+\lr{\scriptsize show} (متد) & \lr{\small\ttfamily public show(user: model.User) : void} \\ \hline
+\lr{\scriptsize viewOrderDetails} (متد) & \lr{\small\ttfamily private viewOrderDetails(user: model.User) : void} \\ \hline
+\end{longtable}
+
+\subsection{ProfileMenu}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.cli}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{ProfileMenu}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize io} (فیلد) & \lr{private cli.ConsoleIo} \\ \hline
+\lr{\scriptsize userService} (فیلد) & \lr{private service.UserService} \\ \hline
+سازنده & \lr{\small\ttfamily public ProfileMenu(io: cli.ConsoleIo, userService: service.UserService)} \\ \hline
+\lr{\scriptsize addAddress} (متد) & \lr{\small\ttfamily private addAddress(userId: model.UserId) : void} \\ \hline
+\lr{\scriptsize changePassword} (متد) & \lr{\small\ttfamily private changePassword(userId: model.UserId) : void} \\ \hline
+\lr{\scriptsize editAddress} (متد) & \lr{\small\ttfamily private editAddress(userId: model.UserId) : void} \\ \hline
+\lr{\scriptsize editProfile} (متد) & \lr{\small\ttfamily private editProfile(userId: model.UserId) : void} \\ \hline
+\lr{\scriptsize listAddresses} (متد) & \lr{\small\ttfamily private listAddresses(userId: model.UserId) : void} \\ \hline
+\lr{\scriptsize manageAddresses} (متد) & \lr{\small\ttfamily private manageAddresses(userId: model.UserId) : void} \\ \hline
+\lr{\scriptsize readAddressDetails} (متد) & \lr{\small\ttfamily private readAddressDetails() : model.AddressDetails} \\ \hline
+\lr{\scriptsize removeAddress} (متد) & \lr{\small\ttfamily private removeAddress(userId: model.UserId) : void} \\ \hline
+\lr{\scriptsize show} (متد) & \lr{\small\ttfamily public show(user: model.User) : void} \\ \hline
+\lr{\scriptsize viewProfile} (متد) & \lr{\small\ttfamily private viewProfile(userId: model.UserId) : void} \\ \hline
+\end{longtable}
+
+\subsection{ReviewMenu}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop.cli}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{ReviewMenu}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize io} (فیلد) & \lr{private cli.ConsoleIo} \\ \hline
+\lr{\scriptsize productService} (فیلد) & \lr{private service.ProductService} \\ \hline
+\lr{\scriptsize reviewService} (فیلد) & \lr{private service.ReviewService} \\ \hline
+سازنده & \lr{\small\ttfamily public ReviewMenu(io: cli.ConsoleIo, productService: service.ProductService, reviewService: service.ReviewService)} \\ \hline
+\lr{\scriptsize addRating} (متد) & \lr{\small\ttfamily private addRating(user: model.User) : void} \\ \hline
+\lr{\scriptsize addReview} (متد) & \lr{\small\ttfamily private addReview(user: model.User) : void} \\ \hline
+\lr{\scriptsize show} (متد) & \lr{\small\ttfamily public show(user: model.User) : void} \\ \hline
+\lr{\scriptsize viewReviews} (متد) & \lr{\small\ttfamily private viewReviews() : void} \\ \hline
+\end{longtable}
+
+\section{لایه Main}
+
+\subsection{OnlineShopApplication}
+
+\textbf{نوع:} کلاس\quad \textbf{بسته:} \lr{ir.ac.aut.shop}
+
+\begin{longtable}{|p{4.9cm}|p{9.8cm}|}
+\caption{اجزای \lr{OnlineShopApplication}}\\
+\hline
+\textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endfirsthead
+\hline \textbf{جزء} & \textbf{نوع / امضا} \\ \hline \endhead
+\lr{\scriptsize DEMO\_ADMIN\_EMAIL} (ثابت) & \lr{private String} \\ \hline
+\lr{\scriptsize DEMO\_ADMIN\_PASSWORD} (ثابت) & \lr{private String} \\ \hline
+سازنده & \lr{\small\ttfamily public OnlineShopApplication()} \\ \hline
+\lr{\scriptsize createSampleProduct} (متد ایستا) & \lr{\small\ttfamily private createSampleProduct(productService: service.ProductService, name: String, description: String, price: String, categoryId: String, brand: String, stock: int) : void} \\ \hline
+\lr{\scriptsize main} (متد ایستا) & \lr{\small\ttfamily public main(args: String[]) : void} \\ \hline
+\lr{\scriptsize seedSampleData} (متد ایستا) & \lr{\small\ttfamily private seedSampleData(categoryService: service.CategoryService, productService: service.ProductService) : void} \\ \hline
+\end{longtable}
+

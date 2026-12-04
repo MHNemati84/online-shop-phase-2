@@ -1,0 +1,14 @@
+digraph DomainCheckout {
+  graph [rankdir=LR, bgcolor="white", pad="0.2", nodesep="0.25", ranksep="0.9", fontname="DejaVu Sans", fontsize=13];
+  node [shape=box, style="rounded,filled", fillcolor="#edf3fb", color="#456b94", fontcolor="#17324d", fontname="DejaVu Sans", fontsize=12, margin="0.12,0.085"];
+  edge [arrowsize=0.65, color="#456b94", fontcolor="#17324d", fontname="DejaVu Sans", fontsize=10];
+  User; Cart; CartLine; Product; Order; OrderLine; ShippingAddress; Payment;
+  User -> Cart [label="0..1", style=dashed];
+  Cart -> CartLine [label="0..*", color="#205c94"];
+  CartLine -> Product [label="1", color="#205c94"];
+  User -> Order [label="0..*", style=dashed];
+  Order -> OrderLine [label="1..*", color="#205c94"];
+  OrderLine -> Product [label="1", style=dashed];
+  Order -> ShippingAddress [label="1", color="#205c94"];
+  Order -> Payment [label="0..*", style=dashed];
+}
