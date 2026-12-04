@@ -1,0 +1,20 @@
+digraph UML {
+ graph [rankdir=TB,bgcolor="transparent",nodesep=.45,ranksep=.63];
+ node [shape=component,style=filled,fillcolor="#EDF4FA",color="#3B5973",fontname="DejaVu Sans",fontsize=11,margin=".16,.10"];
+ edge [style=dashed,arrowhead=vee,color="#425C70",fontname="DejaVu Sans",fontsize=9];
+ app [label="Application bootstrap\nOnlineShopApplication / DemoData"];
+ cli [label="CLI\nOnlineShopCli, ConsoleIo, menus"];
+ services [label="Application services\nAccounts, catalog, carts, orders,\npayments, inventory and reviews\n(in-memory collections)"];
+ model [label="Domain model\nEntities, value objects, statuses"];
+ sim [label="Simulated gateway\nSimulatedPaymentGateway"];
+ port [shape=ellipse,label="«interface»\nPaymentGateway"];
+ app -> cli [label=" configures"];
+ app -> services [label=" wires"];
+ app -> sim [label=" creates"];
+ cli -> services [label=" invokes"];
+ cli -> model [label=" formats"];
+ services -> model [label=" uses"];
+ services -> port [label=" requires"];
+ sim -> port [label=" realizes",arrowhead=empty];
+ {rank=same; services; sim}
+}

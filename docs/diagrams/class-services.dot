@@ -1,0 +1,28 @@
+digraph UML {
+ graph [rankdir=TB, bgcolor="transparent", nodesep=.35, ranksep=.55];
+ node [shape=record, style=filled, fillcolor="#EDF4FA", color="#3B5973", fontname="DejaVu Sans", fontsize=11, margin=".12,.08"];
+ edge [fontname="DejaVu Sans", fontsize=10, color="#425C70", arrowhead=vee];
+ OrderService [label="{OrderService|+ ordersOf(customerId: UserId): List\<Order\>\l}"];
+ CartService [label="{CartService|+ viewCart(ownerId: UserId): Cart\l}"];
+ AuthService [label="{AuthService|+ login(identifier: String,\l   plainPassword: String): User\l+ logout(): void\l}"];
+ ProductService [label="{ProductService|+ createProduct(details: ProductDetails,\l   initialStock: int): Product\l+ findProduct(productId: ProductId): Product\l}"];
+ CategoryService [label="{CategoryService|+ listActiveCategories(): List\<Category\>\l}"];
+ UserService [label="{UserService|+ viewProfile(userId: UserId): User\l}"];
+ InventoryService [label="{InventoryService|+ changeStock(productId: ProductId,\l   quantityChange: int): StockChange\l}"];
+ ReviewService [label="{ReviewService|+ reviewsOf(productId: ProductId): List\<Review\>\l}"];
+ OrderService -> CartService;
+ OrderService -> AuthService;
+ OrderService -> ProductService;
+ OrderService -> UserService;
+ CartService -> ProductService;
+ CartService -> AuthService;
+ ProductService -> CategoryService;
+ ProductService -> AuthService;
+ CategoryService -> AuthService;
+ InventoryService -> ProductService;
+ InventoryService -> AuthService;
+ ReviewService -> UserService;
+ ReviewService -> ProductService;
+ AuthService -> UserService;
+ {rank=same; OrderService; ReviewService; InventoryService;}
+}

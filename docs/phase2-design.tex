@@ -1,0 +1,125 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm,top=23mm,bottom=20mm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{xepersian}
+\settextfont{Noto Naskh Arabic}
+\setlatintextfont{Latin Modern Roman}
+\setmonofont{DejaVu Sans Mono}
+\definecolor{ink}{HTML}{213A50}
+\definecolor{accent}{HTML}{146C64}
+\definecolor{mist}{HTML}{EAF2F8}
+\hypersetup{pdftitle={Online Shop - Phase 2 Design},pdfauthor={Mohammadhossein Nemati}}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{7pt}
+\linespread{1.18}
+\newcommand{\code}[1]{\lr{\texttt{#1}}}
+\newcommand{\pageheading}[2]{%
+  {\color{accent}\Large\bfseries #1}\par
+  {\color{ink}\huge\bfseries #2}\par
+  \medskip{\color{accent}\rule{\linewidth}{0.7pt}}\par\medskip}
+\newcommand{\diagram}[3]{\begin{center}%
+  \includegraphics[width=\linewidth,height=#1,keepaspectratio]{diagrams/#2.pdf}\par
+  \small #3\end{center}}
+\newcommand{\repo}{\href{https://github.com/MHNemati84/online-shop-phase-2}{\lr{github.com/MHNemati84/online-shop-phase-2}}}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{14mm}
+{\color{accent}\Large دانشگاه صنعتی امیرکبیر}\par
+{\color{ink}\large دانشکدهٔ ریاضی و علوم کامپیوتر}\par
+\vspace{19mm}
+\pageheading{مستند طراحی \quad \textcolor{accent}{\rule{1mm}{1mm}} \quad فاز دوم}{فروشگاه آنلاین}
+{\Large درس اصول طراحی نرم‌افزار}\par
+{\large دکتر هانیه فالح \quad استاد درس}\par
+\vspace{12mm}
+\colorbox{mist}{\parbox{.94\linewidth}{\vspace{4mm}
+  \textbf{عضو گروه}\quad محمدحسین نعمتی \quad\lr{40212048}\par
+  \textbf{شیوهٔ انجام}\quad انفرادی\par
+  \textbf{تقسیم کار}\quad مدل‌سازی، بازطراحی، آزمون و مستندسازی بر عهدهٔ همین عضو بود.\par
+  \textbf{نشانی مخزن \lr{GitHub}}\quad \repo\par
+  \vspace{3mm}}}
+\vfill
+{\color{ink}معماری و رفتار سیستم، نمودارهای \lr{UML} و بازطراحی بر پایهٔ \lr{SOLID}}\par
+\clearpage
+
+\pageheading{۰۱}{معرفی سیستم و خواندن مدل}
+فروشگاه آنلاین یک برنامهٔ آموزشی خط فرمان با جاوا است. مشتری پس از ثبت‌نام و ورود می‌تواند کاتالوگ را مرور کند، کالا را به سبد اضافه کند، آدرس را انتخاب کند و سفارش بدهد. مدیر کاتالوگ، موجودی و سفارش‌ها را مدیریت می‌کند. پاسخ درگاه شبیه‌سازی‌شده در ترمینال تعیین می‌شود و داده‌ها در مجموعه‌های حافظهٔ همان فرایند نگه‌داری می‌شوند.
+
+\textbf{نقطهٔ ورود و لایه‌ها.}
+\code{OnlineShopApplication} اجزا را می‌سازد و اجرای منوها را آغاز می‌کند. \code{DemoData} مدیر نمونه و کاتالوگ اولیه را ایجاد می‌کند. بستهٔ \code{cli} ورودی و خروجی را مدیریت می‌کند. سرویس‌ها موارد کاربرد را هماهنگ می‌کنند و مدل، داده‌های نوع‌دار و قواعدی مثل مثبت‌بودن تعداد را نگه می‌دارد.
+
+\textbf{سناریوی مشترک نمودارها.}
+مشتری \code{U-2} دو واحد از \code{P-1} را انتخاب می‌کند و سفارش \code{O-1} را با مبلغ \code{49000000.00} ثبت می‌کند. تلاش اول رد و تلاش دوم تأیید می‌شود. در نتیجه، سفارش پرداخت‌شده، موجودی کالا ۳ و سبد مشتری خالی می‌شود.
+
+\textbf{راهنمای نمودار کلاس.}
+نمودار کلاس برای خوانایی در پنج نما آمده است. اعضای مرتبط در هر نما نمایش داده شده‌اند و فهرست کامل فیلدها و امضاها در \code{docs/class-inventory.tex} آمده است. عدد کنار یک کلاس، تعداد نمونه‌های آن کلاس برای یک نمونه در سوی دیگر را بیان می‌کند. لوزی پر نشان‌دهندهٔ ترکیب، پیکان ساده جهت ارجاع و خط‌چین با سر مثلث توخالی نشان‌دهندهٔ پیاده‌سازی رابط است.
+
+\clearpage
+
+\pageheading{۰۲}{نمودار کلاس \textcolor{accent}{\rule{1mm}{1mm}} حساب و کاتالوگ}
+\diagram{.32\textheight}{class-accounts}{حساب، شناسه‌های ورود و آدرس‌های پروفایل}
+کاربر ممکن است چند آدرس داشته باشد و باید دست‌کم یکی از ایمیل و موبایل را ارائه کند. این قاعده بین دو فیلد در اعتبارسنجی حساب اعمال می‌شود.
+\diagram{.32\textheight}{class-catalog}{دسته‌بندی، محصول، نظر و سابقهٔ تغییر موجودی}
+نظر با شناسهٔ نویسنده و محصول مرتبط می‌شود. سوابق تغییر دستی موجودی در \code{InventoryService} و مقدار جاری موجودی در \code{Product} نگه‌داری می‌شود.
+\clearpage
+
+\pageheading{۰۳}{نمودار کلاس \textcolor{accent}{\rule{1mm}{1mm}} سبد و سفارش}
+\diagram{.66\textheight}{class-checkout}{اجزای سبد و سفارش و ارتباط تلاش‌های پرداخت}
+سبد ذخیره‌شده با شناسهٔ صاحب آن پیدا می‌شود. \code{CartLine} به محصول ارجاع دارد و مبلغ را از قیمت جاری محاسبه می‌کند. \code{OrderLine} شناسه، نام، برند، قیمت واحد و تعداد را در زمان ثبت نگه می‌دارد. \code{ShippingAddress} هم تصویر آدرس در همان زمان است. هر سفارش یک یا چند قلم و صفر یا چند تلاش پرداخت دارد.
+\clearpage
+
+\pageheading{۰۴}{نمودار کلاس \textcolor{accent}{\rule{1mm}{1mm}} قراردادهای سرویس}
+\diagram{.65\textheight}{class-contracts}{رابط‌های مشاهدهٔ نظر، سابقهٔ خرید و درگاه پرداخت}
+کاتالوگ برای نمایش نظرها \code{ReviewReader} را می‌گیرد. \code{ReviewService} خرید قبلی را با \code{PurchaseHistory} بررسی می‌کند. \code{OnlineShopApplication} سرویس سفارش و درگاه را به \code{PaymentService} تزریق می‌کند. سرویس پرداخت از طریق \code{PaymentGateway} با درگاه تعامل دارد و وضعیت سفارش را با \code{OrderService} هماهنگ می‌کند.
+\clearpage
+
+\pageheading{۰۵}{نمودار کلاس \textcolor{accent}{\rule{1mm}{1mm}} سرویس‌های کاربردی}
+\diagram{.62\textheight}{class-services}{ارجاع‌های نگه‌داری‌شده میان سرویس‌های اصلی}
+\code{AuthService} نشست و مجوزها را با \code{UserService} هماهنگ می‌کند. سرویس محصول برای اعتبارسنجی دسته‌بندی از \code{CategoryService} استفاده می‌کند. سرویس موجودی ثبت تغییرهای دستی را انجام می‌دهد. وابستگی سرویس نظر به سابقهٔ خرید و وابستگی‌های سرویس پرداخت در نمای قراردادها مشخص‌اند.
+\clearpage
+
+\pageheading{۰۶}{نمودار شیء \textcolor{accent}{\rule{1mm}{1mm}} پس از پرداخت مجدد}
+\diagram{.64\textheight}{object-checkout}{نمونه‌های واقعی پس از پرداخت موفق و پیش از تغییر دستی موجودی}
+در این لحظه تلاش \code{PAY-1} ناموفق و تلاش \code{PAY-2} موفق است. هر دو شناسهٔ سفارش \code{O-1} را نگه می‌دارند. قلم سفارش همچنان دو واحد و قیمت زمان ثبت را دارد. سبد خالی و موجودی \code{P-1} سه واحد است. زیرخطِ سربرگ‌ها نشان می‌دهد هر جعبه یک نمونه از کلاس است.
+\clearpage
+
+\pageheading{۰۷}{نمودار فعالیت \textcolor{accent}{\rule{1mm}{1mm}} ثبت و پرداخت سفارش}
+\diagram{.70\textheight}{activity-checkout}{مسیر موفق، تعویق، خطا و تلاش مجدد}
+در گزینهٔ ۱، \code{CheckoutMenu} آدرس را انتخاب می‌کند و سفارش را ثبت می‌کند. در گزینهٔ ۲، مشتری سفارش در انتظار پرداخت یا سفارش با پرداخت ناموفق را انتخاب می‌کند. هر دو مسیر مبلغ را نمایش می‌دهند و پیش از فراخوانی درگاه از مشتری تأیید می‌گیرند. پس از نمایش نتیجه یا خطا، کنترل به منوی خرید برمی‌گردد.
+\clearpage
+
+\pageheading{۰۸}{نمودار کامپوننت و استقرار}
+\diagram{.34\textheight}{component}{وابستگی کامپوننت‌های منطقی برنامه}
+بستهٔ مدل به منو و سرویس وابسته نیست. نقطهٔ ورود درگاه و سرویس‌ها را به منوها متصل می‌کند.
+\diagram{.34\textheight}{deployment}{استقرار فایل اجرایی روی یک رایانه}
+کل برنامه و شبیه‌ساز درگاه در یک فرایند \lr{JVM} اجرا می‌شوند. ترمینال ورودی و خروجی را حمل می‌کند.
+\clearpage
+
+\pageheading{۰۹}{نمودار توالی \textcolor{accent}{\rule{1mm}{1mm}} تصمیم پرداخت}
+\diagram{.57\textheight}{sequence-retry}{ترتیب پیام‌ها برای هر تلاش پرداخت با انتخاب مسیر تأیید یا رد}
+هر بار که مشتری درخواست پرداخت می‌دهد، \code{PaymentService.payOrder} ابتدا مالکیت و امکان پرداخت را بررسی می‌کند. پس از فراخوانی درگاه یک تلاش ثبت می‌شود. تأیید به موفقیت درگاه، برابری مبلغ و جدید و غیرخالی بودن شمارهٔ پیگیری نیاز دارد. تلاش دوم همان مسیر را با شناسهٔ سفارش ثابت و شناسهٔ پرداخت تازه اجرا می‌کند.
+\clearpage
+
+\pageheading{۱۰}{بازطراحی \lr{SOLID} و شواهد آزمون}
+\textbf{\lr{SRP} \textcolor{accent}{\rule{1mm}{1mm}} مسئولیت واحد.}
+ایجاد حساب مدیر نمونه و داده‌های کاتالوگ از \code{OnlineShopApplication} به \code{DemoData} منتقل شد. نقطهٔ ورود هر دو سرویس سفارش و پرداخت را می‌سازد. سرویس سفارش ثبت سفارش و اعمال تغییرات آن را مدیریت می‌کند و سرویس پرداخت درخواست درگاه و سابقهٔ تلاش‌ها را مدیریت می‌کند.
+
+\textbf{\lr{OCP} \textcolor{accent}{\rule{1mm}{1mm}} باز برای توسعه.}
+ترتیب‌های فعلی در \code{SortOption} تعریف شده‌اند. متد \code{sortProductsBy} در \code{ProductService} یک \code{Comparator} می‌پذیرد، بنابراین افزودن یک سیاست مرتب‌سازی در فراخواننده نیاز به تغییر الگوریتم سرویس ندارد. برای نمایش گزینهٔ جدید در منو باید انتخاب متناظر به \code{SortOption} اضافه شود.
+
+\textbf{\lr{LSP} \textcolor{accent}{\rule{1mm}{1mm}} جانشینی.}
+قرارداد \code{PaymentGateway} برای یک شناسه و مبلغ معتبر، نتیجهٔ پرداخت را بدون تغییر وضعیت فروشگاه برمی‌گرداند. درگاه شبیه‌سازی‌شده و پیاده‌سازی‌های آزمایشی با همین قرارداد جایگزین می‌شوند. آزمون‌ها پذیرش و رد نتیجه، اختلاف مبلغ و تکرار شمارهٔ پیگیری را بررسی می‌کنند.
+
+\textbf{\lr{ISP} \textcolor{accent}{\rule{1mm}{1mm}} تفکیک رابط.}
+\code{ReviewReader} دو عمل موردنیاز کاتالوگ برای خواندن نظر و نمایش نام پوشیده را تعریف می‌کند. \code{PurchaseHistory} فقط پرسش خرید قبلی را عرضه می‌کند و مدیریت سفارش را به مصرف‌کننده تحمیل نمی‌کند.
+
+\textbf{\lr{DIP} \textcolor{accent}{\rule{1mm}{1mm}} وارونگی وابستگی.}
+\code{ReviewService} به قرارداد \code{PurchaseHistory} وابسته است که \code{OrderService} آن را اجرا می‌کند. سرویس پرداخت \code{PaymentGateway} را دریافت می‌کند و پیکربندی پیاده‌سازی شبیه‌ساز در نقطهٔ ورود انجام می‌شود.
+
+\textbf{آزمون.}
+نسخهٔ نهایی با \lr{JDK 21} ساخته شد و ۶۱ آزمون پذیرش و رگرسیون را گذراند. در اجرای نمونه، پرداخت ناموفق، پرداخت مجدد، ثبت نظر و تغییر موجودی بررسی شدند. نتیجهٔ آزمون و خروجی نمونه در پوشهٔ \code{docs} آمده‌اند.
+\end{document}
